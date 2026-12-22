@@ -1,0 +1,297 @@
+'P4.cube_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.opN_Gm_lt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.cube_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.strip_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.strip_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.PP_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.UU_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Gm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.abs_integral_le_opN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P4.cube_comparison : ∀ {K H C₁ : ℝ},
+  0 ≤ K →
+    0 ≤ H →
+      0 ≤ C₁ →
+        ∃ C m₀,
+          0 < C ∧
+            ∀ (m : ℕ),
+              m₀ ≤ ↑m →
+                ∀ (β : ℝ),
+                  ↑m ^ 10 ≤ β →
+                    ∀ (R : P4.Om m → ℝ),
+                      (∀ p ∈ P4.Dcut m K H, |R p| ≤ C₁ / β * P4.UU p) →
+                        (P4.opN MeasureTheory.volume MeasureTheory.volume fun p =>
+                            (P4.Dcut m K H).indicator (fun p => ENNReal.ofReal |Real.exp (P4.PP p / √β + R p) - 1|) p *
+                              P4.Gm m p) ≤
+                          ENNReal.ofReal (C * ↑m ^ 4 / √β + C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m))) *
+                            P4.opN MeasureTheory.volume MeasureTheory.volume (P4.Gm m)
+'P4.word_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Zg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.action_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.WW_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P4.wilson_comparison : ∀ {K H : ℝ},
+  0 ≤ K →
+    0 ≤ H →
+      ∃ C m₀,
+        0 < C ∧
+          ∀ (m : ℕ),
+            m₀ ≤ ↑m →
+              ∀ (β : ℝ),
+                ↑m ^ 10 ≤ β →
+                  (P4.opN MeasureTheory.volume MeasureTheory.volume fun p =>
+                      (P4.Dcut m K H).indicator (fun p => ENNReal.ofReal |P4.WW m (√β)⁻¹ p - P4.GR m p|) p) ≤
+                    ENNReal.ofReal (C * ↑m ^ 4 / √β + C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m))) *
+                      P4.opN MeasureTheory.volume MeasureTheory.volume (P4.Gm m)
+'P4.haar_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.cb_eq_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.lintegral_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.transfer_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.hat_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.exists_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P4.haar_chart : ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν]
+  {f : ↑P4.SU2 → ENNReal},
+  Measurable f →
+    ∫⁻ (U : ↑P4.SU2), f U ∂ν = ENNReal.ofReal (2 * Real.pi ^ 2)⁻¹ * ∫⁻ (x : Fin 3 → ℝ), P4.dens x * f (P4.Exp x)
+@P4.wilson_transfer : ∀ {m : ℕ} (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure]
+  [MeasureTheory.IsProbabilityMeasure ν] {g : ℝ},
+  0 < g →
+    ∀ {φ ψ : (P4.Edge m → ↑P4.SU2) → ENNReal},
+      Measurable φ →
+        Measurable ψ →
+          (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), φ (P4.act h U) = φ U) →
+            (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), ψ (P4.act h U) = ψ U) →
+              ∫⁻ (U : P4.Edge m → ↑P4.SU2),
+                  ∫⁻ (U' : P4.Edge m → ↑P4.SU2),
+                    φ U * P4.ker (P4.kS g) (P4.wS g) U U' * ψ U' ∂P4.hp ν (P4.Edge m) ∂P4.hp ν (P4.Edge m) =
+                ∫⁻ (z : P4.XX m) (z' : P4.XX m) (t : P4.TT m),
+                  P4.hat g φ z * (P4.chart m g).indicator (fun p => ENNReal.ofReal (P4.WW m g p)) (z, z', t) *
+                    P4.hat g ψ z'
+'P4.transfer_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.kernel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.matrix_le_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.strip_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.tree_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.action_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Dcut_of_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.conv_opN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.NG_opN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.gauss_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.gauss_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.kernel_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+P4.kernel_main : ∃ C m₀,
+  0 < C ∧
+    ∀ (m : ℕ),
+      m₀ ≤ ↑m →
+        ∀ (β : ℝ),
+          ↑m ^ 10 ≤ β →
+            (P4.opN MeasureTheory.volume MeasureTheory.volume fun p =>
+                ENNReal.ofReal |(P4.WK m (√β)⁻¹ p).toReal - P4.GR m p|) ≤
+              ENNReal.ofReal (C * ↑m ^ 4 / √β + C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m))) *
+                P4.opN MeasureTheory.volume MeasureTheory.volume (P4.Gm m)
+P4.wilson_main : ∃ C m₀,
+  0 < C ∧
+    ∀ (m : ℕ),
+      m₀ ≤ ↑m →
+        ∀ (β : ℝ),
+          ↑m ^ 10 ≤ β →
+            ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν]
+              (φ ψ : (P4.Edge m → ↑P4.SU2) → ℝ),
+              Measurable φ →
+                Measurable ψ →
+                  (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), φ (P4.act h U) = φ U) →
+                    (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), ψ (P4.act h U) = ψ U) →
+                      ∫⁻ (U : P4.Edge m → ↑P4.SU2), ENNReal.ofReal |φ U| ^ 2 ∂P4.hp ν (P4.Edge m) ≤ 1 →
+                        ∫⁻ (U : P4.Edge m → ↑P4.SU2), ENNReal.ofReal |ψ U| ^ 2 ∂P4.hp ν (P4.Edge m) ≤ 1 →
+                          MeasureTheory.Integrable
+                              (fun q => φ q.1 * (P4.ker (P4.kS (√β)⁻¹) (P4.wS (√β)⁻¹) q.1 q.2).toReal * ψ q.2)
+                              ((P4.hp ν (P4.Edge m)).prod (P4.hp ν (P4.Edge m))) ∧
+                            MeasureTheory.Integrable
+                                (fun p => P4.hatR (√β)⁻¹ φ p.1 * P4.GR m p * P4.hatR (√β)⁻¹ ψ p.2.1)
+                                MeasureTheory.volume ∧
+                              ‖∫ (q : (P4.Edge m → ↑P4.SU2) × (P4.Edge m → ↑P4.SU2)),
+                                      φ q.1 * (P4.ker (P4.kS (√β)⁻¹) (P4.wS (√β)⁻¹) q.1 q.2).toReal *
+                                        ψ q.2 ∂(P4.hp ν (P4.Edge m)).prod (P4.hp ν (P4.Edge m)) -
+                                    ∫ (p : P4.Om m), P4.hatR (√β)⁻¹ φ p.1 * P4.GR m p * P4.hatR (√β)⁻¹ ψ p.2.1‖ₑ ≤
+                                ENNReal.ofReal
+                                    (C * ↑m ^ 4 / √β + C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m))) *
+                                  P4.opN MeasureTheory.volume MeasureTheory.volume (P4.Gm m)
+'P4.mp_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Gm_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.opN_eq_opI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Lam_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.hol_act' depends on axioms: [propext, Quot.sound]
+'P4.hatR_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.hatR_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.formula_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P4.formula_one : ∃ C m₀,
+  0 < C ∧
+    ∀ (m : ℕ),
+      m₀ ≤ ↑m →
+        ∀ (β : ℝ),
+          ↑m ^ 10 ≤ β →
+            ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν]
+              (F H : P4.XX m → ℝ),
+              Measurable F →
+                Measurable H →
+                  P4.Inv F →
+                    P4.Inv H →
+                      ∫⁻ (z : P4.XX m), ENNReal.ofReal |F z| ^ 2 ≤ 1 →
+                        ∫⁻ (z : P4.XX m), ENNReal.ofReal |H z| ^ 2 ≤ 1 →
+                          ∃ φ ψ,
+                            Measurable φ ∧
+                              Measurable ψ ∧
+                                (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), φ (P4.act h U) = φ U) ∧
+                                  (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), ψ (P4.act h U) = ψ U) ∧
+                                    ∫⁻ (U : P4.Edge m → ↑P4.SU2), ENNReal.ofReal |φ U| ^ 2 ∂P4.hp ν (P4.Edge m) ≤ 1 ∧
+                                      ∫⁻ (U : P4.Edge m → ↑P4.SU2), ENNReal.ofReal |ψ U| ^ 2 ∂P4.hp ν (P4.Edge m) ≤ 1 ∧
+                                        P4.hatR (√β)⁻¹ φ = (P4.chX m (√β)⁻¹).indicator F ∧
+                                          P4.hatR (√β)⁻¹ ψ = (P4.chX m (√β)⁻¹).indicator H ∧
+                                            MeasureTheory.Integrable
+                                                (fun q =>
+                                                  φ q.1 * (P4.ker (P4.kS (√β)⁻¹) (P4.wS (√β)⁻¹) q.1 q.2).toReal * ψ q.2)
+                                                ((P4.hp ν (P4.Edge m)).prod (P4.hp ν (P4.Edge m))) ∧
+                                              MeasureTheory.Integrable (fun p => F p.1 * P4.GR m p * H p.2.1)
+                                                  MeasureTheory.volume ∧
+                                                ‖∫ (q : (P4.Edge m → ↑P4.SU2) × (P4.Edge m → ↑P4.SU2)),
+                                                        φ q.1 * (P4.ker (P4.kS (√β)⁻¹) (P4.wS (√β)⁻¹) q.1 q.2).toReal *
+                                                          ψ q.2 ∂(P4.hp ν (P4.Edge m)).prod (P4.hp ν (P4.Edge m)) -
+                                                      ∫ (p : P4.Om m), F p.1 * P4.GR m p * H p.2.1‖ₑ ≤
+                                                  ENNReal.ofReal
+                                                      (C * ↑m ^ 4 / √β +
+                                                        C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m))) *
+                                                    P4.opI (P4.Gm m)
+P4.Lam_inv : ∀ (m : ℕ), P4.opN MeasureTheory.volume MeasureTheory.volume (P4.Gm m) = P4.opI (P4.Gm m)
+@P4.hatR_surj : ∀ {m : ℕ} {g : ℝ},
+  0 < g →
+    ∀ {f : P4.XX m → ℝ},
+      Measurable f →
+        P4.Inv f →
+          (∀ z ∉ P4.chX m g, f z = 0) →
+            ∃ φ,
+              Measurable φ ∧
+                (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), φ (P4.act h U) = φ U) ∧ P4.hatR g φ = f
+'P4.QG_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.levels_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.mp_col3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Br_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Sg_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.KG_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.integral_KG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.LamG_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.formula_one_KG' depends on axioms: [propext, Classical.choice, Quot.sound]
+P4.wilson_levels : ∃ C m₀,
+  0 < C ∧
+    ∀ (m : ℕ),
+      m₀ ≤ ↑m →
+        ∀ (β : ℝ),
+          ↑m ^ 10 ≤ β →
+            ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν] (ε : ℝ),
+              ε = C * ↑m ^ 4 / √β + C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m)) →
+                0 < P4.Lam m ∧
+                  (P4.QG m).top = P4.Lam m ∧
+                    |(P4.QW m ν (√β)⁻¹).top - P4.Lam m| ≤ ε * P4.Lam m ∧
+                      |(P4.QW m ν (√β)⁻¹).sec - (P4.QG m).sec| ≤ ε * P4.Lam m ∧
+                        |(P4.QW m ν (√β)⁻¹).sec / (P4.QW m ν (√β)⁻¹).top - (P4.QG m).sec / P4.Lam m| ≤ 4 * ε
+@P4.KG_integral : ∀ {m : ℕ} (z z' : P4.XX m), ∫⁻ (t : P4.TT m), P4.Gm m (z, z', t) = ENNReal.ofReal (P4.KG m z z')
+P4.formula_one_KG : ∃ C m₀,
+  0 < C ∧
+    ∀ (m : ℕ),
+      m₀ ≤ ↑m →
+        ∀ (β : ℝ),
+          ↑m ^ 10 ≤ β →
+            ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν]
+              (F H : P4.XX m → ℝ),
+              Measurable F →
+                Measurable H →
+                  P4.Inv F →
+                    P4.Inv H →
+                      ∫⁻ (z : P4.XX m), ENNReal.ofReal |F z| ^ 2 ≤ 1 →
+                        ∫⁻ (z : P4.XX m), ENNReal.ofReal |H z| ^ 2 ≤ 1 →
+                          ∃ φ ψ,
+                            Measurable φ ∧
+                              Measurable ψ ∧
+                                (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), φ (P4.act h U) = φ U) ∧
+                                  (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), ψ (P4.act h U) = ψ U) ∧
+                                    ∫⁻ (U : P4.Edge m → ↑P4.SU2), ENNReal.ofReal |φ U| ^ 2 ∂P4.hp ν (P4.Edge m) ≤ 1 ∧
+                                      ∫⁻ (U : P4.Edge m → ↑P4.SU2), ENNReal.ofReal |ψ U| ^ 2 ∂P4.hp ν (P4.Edge m) ≤ 1 ∧
+                                        P4.hatR (√β)⁻¹ φ = (P4.chX m (√β)⁻¹).indicator F ∧
+                                          P4.hatR (√β)⁻¹ ψ = (P4.chX m (√β)⁻¹).indicator H ∧
+                                            MeasureTheory.Integrable
+                                                (fun q =>
+                                                  φ q.1 * (P4.ker (P4.kS (√β)⁻¹) (P4.wS (√β)⁻¹) q.1 q.2).toReal * ψ q.2)
+                                                ((P4.hp ν (P4.Edge m)).prod (P4.hp ν (P4.Edge m))) ∧
+                                              ‖∫ (q : (P4.Edge m → ↑P4.SU2) × (P4.Edge m → ↑P4.SU2)),
+                                                      φ q.1 * (P4.ker (P4.kS (√β)⁻¹) (P4.wS (√β)⁻¹) q.1 q.2).toReal *
+                                                        ψ q.2 ∂(P4.hp ν (P4.Edge m)).prod (P4.hp ν (P4.Edge m)) -
+                                                    ∫ (z : P4.XX m) (z' : P4.XX m), F z * P4.KG m z z' * H z'‖ₑ ≤
+                                                ENNReal.ofReal
+                                                    (C * ↑m ^ 4 / √β +
+                                                      C * Real.exp (-(1 / 8 * ↑m ^ (7 / 4) * Real.log ↑m))) *
+                                                  P4.LamG m
+'P4.curl_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.lowU_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.second_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.laplace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.dense_EJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.BJ_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.BJ_sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.normal_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.NC.KG_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.NC.QG_eq_QJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.QJ_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.QJ_sec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Lam_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.gauss_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.eps_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.formula_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P4.gauss_second : ∀ {m : ℕ},
+  1 ≤ m → (P4.QG m).sec = P4.Lam m * Real.exp (-(4 * Real.arsinh (√2 * Real.sin (Real.pi / (2 * (↑m + 1))))))
+@P4.formula_two : ∀ {η : ℝ},
+  0 < η →
+    ∃ M K,
+      ∀ (m : ℕ),
+        M ≤ ↑m →
+          ∀ (β : ℝ),
+            K * ↑m ^ 10 ≤ β →
+              ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν],
+                0 < (P4.QW m ν (√β)⁻¹).sec ∧
+                  0 < (P4.QW m ν (√β)⁻¹).top ∧
+                    |-Real.log ((P4.QW m ν (√β)⁻¹).sec / (P4.QW m ν (√β)⁻¹).top) -
+                          4 * Real.arsinh (√2 * Real.sin (Real.pi / (2 * (↑m + 1))))| ≤
+                      η / ↑m
+'P4.lev_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.CK.exists_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.CK.perron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.kA_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.wilson_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.formula_two_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Band.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Band.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Band.topv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.HJJ_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.third_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.third_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.W3_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.W3_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.curl_gap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.normal_modes3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.Pair.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.probe_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.band_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.corollary_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.isClosed_Is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.formula_one_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.modes_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.lowMode_isLow' depends on axioms: [propext, Classical.choice, Quot.sound]

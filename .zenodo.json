@@ -1,0 +1,39 @@
+{
+  "title": "The weak-coupling Wilson transfer on growing open SU(2) cubes: Lean 4 code and manuscript",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Ciampolillo, Andrea Lelio",
+      "affiliation": "University of Turin"
+    }
+  ],
+  "description": "<p>Lean 4 source code (47 modules), with verification logs, numerical check scripts and the accompanying manuscript \"The weak-coupling Wilson transfer on growing open SU(2) cubes: an improved sufficient window for the joint limit\".</p><p>The work concerns the isotropic SU(2) Wilson transfer on a spatial cube with m intervals per side, free boundary and Gauss invariance at every vertex. For β ≥ m^10 and m large, its operator-norm distance from a Gaussian transfer, relative to the top Gaussian eigenvalue, is at most C m^4/√β plus a remainder superpolynomially small in m. When m → ∞ and β/m^10 → ∞, the first excitation energy in lattice units is 4 arsinh(√2 sin(π/(2(m+1)))) + o(1/m), the first singlet band keeps rank six, and a bounded gauge-invariant function has limiting squared projection 3/64 on it. This is an ultraweak limit with free boundary, and the gap is a finite-size effect that closes like 1/m. This record does not prove the Yang-Mills mass gap.</p><p>What is new and what is not. The fixed-cube asymptotic is due to Bhattacharjee et al. (doi:10.20944/preprints202611.1282). A joint limit on growing open cubes with the same leading gap was obtained earlier in the note open-box.md of the GitHub repository nihilist-narwhal/yang-mills (revision 59c70c7, 17 December 2026), for β growing faster than m^16 log^3 β. That note has priority for the joint limit. It was read on 22 December 2026, its proof was not independently verified, and it was no longer publicly accessible on 23 December 2026. The contribution proposed here is the error m^4/√β, which relaxes the sufficient window to β/m^10 → ∞, and the band statement with the value 3/64 in the joint limit. These were not found elsewhere, which is not a proof of novelty. No optimality is claimed and the constants are not explicit.</p><p>Use of generative AI. AI use in this work is substantial and affects every part of it. The mathematical proofs, the Lean code, the scripts, the manuscript and the documentation were produced with generative AI systems, under the direction of the author.</p><ul><li>Astra 6.3 and Claude Opus 5.6: proofs, scripts and text. Claude wrote the Lean code. Claude Opus 5.6 was also used to check the proof and the citations, to prepare the final revision and to draft this description.</li><li>OpenAI Codex: reorganization of the proof, literature comparison, scripts and drafting.</li></ul><p>The author is an undergraduate physics student and not a specialist in this field. The author managed the AI systems, directed them where possible, and checked the output by comparing the systems with one another and rereading the steps. The AI systems are not authors. The author takes responsibility for the content.</p><p>Verification status. The statements of Theorem 1 and Corollary 5 are verified in Lean 4.32.0 with Mathlib, with no additional hypotheses and only the standard axioms. A separate AI session compared the formal statements with the manuscript and recompiled all 47 modules. The formal proofs differ in places from the written ones, so the written argument is not itself verified. Lean does not check whether the formal statements express the intended mathematics, or the comparison with earlier work. No expert has reviewed this work, and it has not been peer reviewed.</p><p>Licenses. Software: Apache-2.0. Manuscript (paper/): CC BY 4.0.</p>",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Wilson lattice gauge theory",
+    "SU(2)",
+    "transfer matrix",
+    "weak coupling",
+    "finite-volume spectral gap",
+    "open boundary"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "references",
+      "identifier": "10.20944/preprints202611.1282.v4"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.20944/preprints202611.1282.v5"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://rstation.ai/problems/yang_mills/papers/9"
+    }
+  ]
+}

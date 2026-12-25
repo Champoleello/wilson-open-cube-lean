@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It has not been peer reviewed."
+title: "The weak-coupling Wilson transfer on growing open SU(2) cubes: Lean 4 code and manuscript"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/Champoleello/wilson-open-cube-lean"
+authors:
+  - family-names: "Ciampolillo"
+    given-names: "Andrea Lelio"
+    affiliation: "University of Turin, Italy"
+license: Apache-2.0
+abstract: >-
+  Lean 4 verification of Theorem 1 and Corollary 5 of the accompanying manuscript, on the SU(2) Wilson
+  transfer on growing cubes with free boundary, in an ultraweak joint limit. The gap is a finite-size
+  effect. This is not a proof of the Yang-Mills mass gap. Proofs, code and text were produced with
+  generative AI under the author's direction. No expert has reviewed them.
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "Wilson lattice gauge theory"
+  - "SU(2)"
+  - "transfer matrix"
+  - "weak coupling"
+  - "finite-volume spectral gap"
+  - "open boundary"

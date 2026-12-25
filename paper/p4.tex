@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt,headsep=11mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182936}
+\definecolor{blue}{HTML}{135965}
+\definecolor{faint}{HTML}{53636C}
+\hypersetup{linkcolor=blue,urlcolor=blue,citecolor=blue,
+ pdfauthor={Andrea Lelio Ciampolillo},pdftitle={The weak-coupling Wilson transfer on growing open SU(2) cubes: an improved sufficient window for the joint limit}}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{14pt}
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue}Wilson transfer on growing open cubes}
+\fancyhead[R]{\footnotesize\sffamily\color{faint}A.\,L. Ciampolillo}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}Preprint, not peer reviewed \enspace / \enspace December 2026 \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\sffamily\small\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\refcode}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\articletop}[3]{\thispagestyle{first}
+\noindent{\small\sffamily\bfseries\color{blue}#1}\par
+\vspace{2mm}\noindent{\fontsize{21.5}{25.5}\selectfont\bfseries\color{ink}#2\par}
+\vspace{2mm}\noindent{\large Andrea Lelio Ciampolillo}\hfill
+{\small\color{faint}25 December 2026}\par\vspace{1mm}
+\noindent{\small Undergraduate student in Physics, University of Turin, Italy\par
+\noindent Correspondence: \href{mailto:andrea.ciampolillo@edu.unito.it}{andrea.ciampolillo@edu.unito.it}\par}\vspace{3mm}
+{\color{blue}\hrule height .65pt}\vspace{3mm}
+\begingroup\small\noindent\textbf{Abstract.} #3\par\endgroup\vspace{2mm}}
+\raggedbottom
+\begin{document}
+\newcommand{\T}{T_{\mathrm W}}
+\newcommand{\G}{T_{\mathrm G}}
+\newcommand{\Lam}{\Lambda_{\mathrm G}}
+\newcommand{\curl}{\mathrm d_1}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sph}{\mathbb S}
+\articletop{MATHEMATICAL PHYSICS \enspace / \enspace LATTICE GAUGE THEORY}
+{The weak-coupling Wilson transfer\\on growing open $\su$ cubes\\[1mm]{\fontsize{12.5}{15}\selectfont An improved sufficient window for the joint limit}}
+{We consider the isotropic Wilson transfer on a spatial cube of side $m$ with open boundary and impose Gauss invariance at every vertex. An earlier public note (no longer accessible at the time of writing) already establishes a joint limit $m,\beta\to\infty$ for this transfer, with the same leading gap, when $\beta$ grows faster than $m^{16}\log^3\beta$. We improve the sufficient window. In a common space of rooted chord coordinates we give a relative operator-norm comparison with a Gaussian transfer. For $\beta\ge m^{10}$ and $m$ large the error, divided by the Gaussian Perron eigenvalue, is bounded by $C m^4/\sqrt\beta$ plus a remainder superpolynomially small in $m$, with constants that we do not make explicit. Along any sequence with $m\to\infty$ and $\beta/m^{10}\to\infty$ the first physical excitation energy in lattice units is $4\arsinh(\sqrt 2\sin(\pi/(2(m+1))))+o(m^{-1})$. We also show that the first singlet band keeps rank six in this joint limit, and that a bounded gauge-invariant function of the spatial slice, which depends on $\beta$ and on links throughout the cube, has limiting squared projection $3/64$ on it. The estimate concerns an ultraweak joint limit with free spatial boundary. The gap closes like $1/m$ and is a finite-size effect. There is no control at logarithmic tuning or on periodic spatial boxes. The proof was produced with generative AI under the author's direction. The statements of Theorem~\ref{t:main} and Corollary~\ref{c:probe} have been verified in Lean, with code also written by AI. No expert has reviewed the manuscript or the code.}
+
+\section{The question of uniformity}
+For each fixed open cube, Bhattacharjee et al.\ \cite{four} compute the limiting singlet gap as the Wilson coefficient tends to infinity. Taking a subsequent large-cube limit gives an energy asymptotic to $2\sqrt{2}\pi/m$. An iterated limit of this kind gives no quantitative rule for choosing the coefficient along a sequence of growing cubes. The authors note that controlling the errors in the joint limit requires further estimates. A relative error matters here for two reasons. The top transfer eigenvalue can be exponentially small in the volume, and the spectral separation to be resolved after normalization is of order $m^{-1}$.
+
+A joint limit on growing open cubes was obtained earlier in the public note \cite{openbox}, dated 17 December 2026. For side $n$ it treats the same transfer in the same normalization and derives the same leading gap when $n^8\log^{3/2}(e\beta)/\sqrt\beta\to0$, from a relative operator error of at most $C n^7\log^{3/2}(e\beta)/\sqrt\beta+O(\beta^{-2})$. The joint limit and its leading gap are therefore not new. In \eqref{e:main} below the error is $C m^4/\sqrt\beta$ plus a remainder superpolynomially small in $m$. This relaxes the sufficient condition from $\beta/(m^{16}\log^3\beta)\to\infty$ to $\beta/m^{10}\to\infty$. The improvement comes from an operator bound for polynomial insertions. The comparison is not one-sided. The remainder in \eqref{e:main} does not vanish at fixed $m$, so when $\beta$ grows faster than every power of $m$ the bound of \cite{openbox} can be the smaller one. We read that note on 22 December 2026 and have not independently verified its proof. The cited revision was no longer publicly accessible on 23 December 2026, so the comparison made here rests on our reading of it.
+
+This paper gives a weaker sufficient growth condition for the joint limit. Its method is to cut off the total spatial and temporal energies before expanding the kernel. A translation estimate for a Gaussian kernel controls products of linear functions in operator norm. A finite even polynomial then controls the Taylor remainder inside the cutoff. The general scheme is not new either. A comparison of kernels on a common cutoff, with an error relative to the top Gaussian eigenvalue, was carried out in \cite[Theorem 2]{tube} for open tubes with a planar cross section of area up to $B^{1/16}$, and \cite{openbox} uses a similar comparison on the cube. Here the spatial graph is a three-dimensional cube, as in \cite{openbox}, and the pointwise Taylor estimate is replaced by the insertion bound of Lemma~\ref{l:poly}. We make no optimality claim for the exponent ten.
+
+\paragraph{Model.}
+Write $V=(m+1)^3$ for the vertex count of $\{0,\ldots,m\}^3$, with $m\ge2$. Use one positively oriented link for each of the $E=3m(m+1)^2$ nearest-neighbour edges and the inverse for its reversal. Let $\tau(U)=\tfrac12\operatorname{Re}\Tr U$, $v(U)=1-\tau(U)$, and
+\[
+ S(U)=\sum_{p}v(U_p),\qquad
+ c_\beta=\int_{\su}e^{-\beta v(h)}\dd h,\qquad
+ k_\beta(h)=c_\beta^{-1}e^{-\beta v(h)} .
+\]
+Each elementary spatial square in the cube occurs once. Haar measures have total mass one. On $L^2(\su^E)$ let $D_\beta$ be convolution by the product of $k_\beta$ on the links, and let $M_\beta$ multiply by $e^{-\beta S/2}$. The transfer $\T=M_\beta D_\beta M_\beta$ acts on functions invariant under $U_{uv}\mapsto h_uU_{uv}h_v^{-1}$ for every vertex, boundary vertices included. The coefficient $\beta$ is the same in space and time. It is the conventional Wilson coefficient, often written $\beta_W$, and agrees with the one in \cite{openbox}. The global coupling $\beta'$ of \cite{four} and the couplings of \cite{tube} multiply $2\operatorname{Re}\Tr U$, so that $\beta=4\beta'$. In the appendix of \cite{four} that contains the cited theorem, the coefficient $b$ multiplies $\tfrac12\operatorname{Re}\Tr U$ and equals our $\beta$. A window such as $\beta\ge m^{10}$ reads $\beta'\ge m^{10}/4$ in the normalization of $\beta'$.
+
+The transfer is a self-adjoint positive contraction. For example, the central factor $e^{\beta\tau}$ is a positive sum of powers of the fundamental character with all irreducibles represented. Compactness follows from a continuous kernel on a compact space. Strict positivity of the integral kernel gives a simple top eigenvalue with positive eigenvector, invariant by the gauge action. This is the usual Wilson transfer construction \cite{luscher}. Denote the two largest eigenvalues on the physical space by $\lambda_0>\lambda_1$, and the unit positive top vector by $\Omega_{\mathrm W}$.
+
+\begin{thm}\label{t:main}
+In the isometric embedding of Section~\ref{s:coordinates}, extend $\T$ by zero on the orthogonal complement of the chart. Let $\G$ be the Gaussian operator in \eqref{e:Gaussian}, restricted to simultaneous adjoint invariants, and let $\Lam=\|\G\|$. There exist $c,C>0$ and $m_0$ independent of $m,\beta$ such that, for $m\ge m_0$ and $\beta\ge m^{10}$,
+\begin{equation}\label{e:main}
+ \frac{\|\T-\G\|}{\Lam}
+ \ \le\ C \frac{m^4}{\sqrt\beta}+ C\exp(-c m^{7/4}\log m).
+\end{equation}
+In particular, for $\beta/m^{10}\to\infty$ as $m\to\infty$,
+\begin{equation}\label{e:gap}
+ -\log(\lambda_1/\lambda_0)
+ =4\arsinh\!\left(\sqrt 2\sin\frac{\pi}{2(m+1)}\right)+o(m^{-1}).
+\end{equation}
+\end{thm}
+
+\noindent The constants $c,C$ and the threshold $m_0$ are not made explicit, and the argument may require $m_0$ to be very large. The theorem is an asymptotic statement and gives no numerical bound for a given cube.
+
+\noindent The entire first singlet band and a bounded observable are described in Section~\ref{s:observable}. The energy in \eqref{e:gap} is per time step. Taking a spacing $1/m$ holds the spatial cube at unit size and drives the interaction to zero very rapidly. The result does not construct an interacting continuum theory.
+
+\section{A common Hilbert space}\label{s:coordinates}
+Choose the tree of all $x$ edges, the $y$ edges in $x=0$, and the $z$ edges in $x=y=0$, rooted at the origin. Its paths from the root have length at most $3m$. Fixing the tree links to the identity leaves $d=E-V+1$ chord holonomies $P_e$ with product Haar measure. Indeed, after conditioning on tree links, the change of each remaining coordinate is multiplication on the left and right by fixed group elements. The residual gauge action is simultaneous conjugation at the root.
+
+Let $J$ extend real chord vectors by zero on the tree. Let $\nabla t$ assign $t_u-t_v$ to the edge $uv$ with $t_0=0$ at the root. The map $(w,t)\mapsto Jw+\nabla t$ has determinant of modulus one, by ordering tree edges first. Write $B$ for the map taking the chord part $w$ in this decomposition. Then $BJ=I$, $B\nabla=0$, and, for the oriented face sum $\curl$,
+\[
+ F=\curl J,\qquad FB=\curl,\qquad \Sigma=BB^{\mathsf T}>0 .
+\]
+The three Lie algebra components carry independent copies of these linear maps.
+
+\begin{lem}\label{l:strips}
+If $\theta_e\in[0,\pi]$ is the geodesic distance of a rooted chord from the identity on the unit quaternion sphere, then
+\[
+ \|\theta\|_2\le C m^{3/2}\sqrt{S(P)},\qquad
+ \max_e\theta_e\le C\sqrt{m S(P)} .
+\]
+The same bounds hold for $\|z\|_2,\max_e|z_e|$ with $\|Fz\|_2$ in place of $\sqrt{S(P)}$ and with the factor $\sqrt m$ in the second bound.
+\end{lem}
+\begin{proof}
+A $y$ chord can be recovered by traversing the strip of $xy$ plaquettes back to the plane $x=0$. A $z$ chord uses an $xz$ strip and then a $yz$ strip in that plane. In tree gauge, the two joining links in each successive plaquette are identities. Bi-invariance and the triangle inequality bound the distance by the sum of at most $2m$ face distances. On $[0,\pi]$ the squared distance is comparable with $1-\cos\theta$. Cauchy--Schwarz gives the maximum bound. The cumulative sum on a string of length $m$ has $\ell^2$ norm at most $m$. Copying the plane term to all $x$ multiplies this bound by $\sqrt{m+1}$. The identical strip argument for ordinary sums gives the linear estimates.
+\end{proof}
+
+Identify $\su$ with unit quaternions, and put $g=\beta^{-1/2}$. Write $P_e=\exp(g z_e)$ with the principal logarithm and set $P_e=1$ on tree edges. The density for each $z_e$ is
+\[
+ j_g\,\operatorname{sinc}^2(g|z_e|),\qquad
+ j_g=\frac{g^3}{2\pi^2},\qquad |z_e|<\pi/g,\qquad
+ \operatorname{sinc}(s)=\frac{\sin s}{s}
+\]
+with value one for the sinc function at zero. Multiplying by the square root of the product density and extending by zero embeds the physical space into the invariant part of $L^2(\R^{3d},\dd z)$.
+
+For the other endpoint use $P'_e=\exp(g z'_e)$. In the rooted kernel the temporal factors are $k_\beta(h_uP'_e h_v^{-1}P_e^{-1})$, integrated against the $V-1$ nonroot Haar variables $h_v$. To see this, parametrize the second unfixed configuration by $h_uP'_e h_v^{-1}$. Tree increments are independent Haar by triangularity, and so are the chord variables conditionally on the tree. Root conjugation commutes with the resulting operator. Thus we may estimate the operator before restricting to invariants.
+
+Write $h_v=\exp(g t_v)$, $t_0=0$ and $\xi=J(z'-z)+\nabla t$. The reference kernel integrates the product
+\[
+ (2\pi)^{-3E/2}\exp(-\|\xi\|^2/2)
+  \exp\big(-(\|Fz\|^2+\|Fz'\|^2)/4\big)
+\]
+against $\dd t$ on the whole Euclidean fibre. The unimodular change of variables above makes $z'-z=B\xi$ under standard Gaussian increments. Consequently
+\begin{equation}\label{e:Gaussian}
+ K_{\rm G}(z,z')=\frac{\exp\!\left[-\frac12\|\Sigma^{-1/2}(z'-z)\|^2
+ -\frac14(\|Fz\|^2+\|Fz'\|^2)\right]}
+ {(2\pi)^{3d/2}(\det\Sigma)^{3/2}} .
+\end{equation}
+Write $\G$ for its integral operator. We use both the full and invariant operators, with the same norm since the top Gaussian is invariant.
+
+\section{The Gaussian spectrum and a common cutoff}
+Put $x=\Sigma^{-1/2}z$. In these whitened coordinates the stiffness is $D=\Sigma^{1/2}F^{\mathsf T}F\Sigma^{1/2}$. Its eigenvalues are the positive eigenvalues of $\curl\curl^{\mathsf T}$ because $F\Sigma F^{\mathsf T}=\curl\curl^{\mathsf T}$ and $F$ is injective by Lemma~\ref{l:strips}. The change of variables to $x$ includes the constant half-density in the Hilbert space.
+
+The one-dimensional vertex-to-edge difference has singular values
+$s_j=2\sin(\pi j/(2(m+1)))$, $1\le j\le m$, and a constant vertex mode $s_0=0$. This follows by diagonalizing the edge tridiagonal matrix with diagonal $2$ and adjacent entries $-1$. In the tensor product of its right vertex and left edge bases, an axis can carry an edge only at a positive index. In the block indexed by $(i,j,k)$, the exterior difference is wedging by the vector $(s_i,s_j,s_k)$ in the active axes. Thus if $r$ axes have positive indices, the curl on one-forms has squared nonzero singular value $s_i^2+s_j^2+s_k^2$ with multiplicity $r-1$ when $r\ge2$ and none otherwise. In particular, the lowest stiffness $\mu_*=2s_1^2$ has spatial multiplicity three. The next distinct stiffness is $3s_1^2$ for large $m$.
+
+For a scalar stiffness $\mu$ the transfer kernel in $x$ is
+$(2\pi)^{-1/2}\exp(-(x'-x)^2/2-\mu(x^2+x'^2)/4)$. Its top function is proportional to $e^{-p x^2/2}$ with $p=\sqrt{\mu+\mu^2/4}$. Set
+\[
+ \omega=2\arsinh(\sqrt\mu/2),\qquad r_\mu=e^{-\omega}.
+\]
+Completing the square gives top eigenvalue $\sqrt{r_\mu}$. After division by it and conjugation by the top function, the transition is $x'=r_\mu x+\sqrt{r_\mu}\,Z$ for a standard normal $Z$. The stationary variance is $1/(2p)$. Hermite polynomials form a complete orthogonal basis for this Gaussian measure, with degree $n$ eigenvalue $r_\mu^n$ by their generating function. Taking products over modes and colours shows
+\begin{equation}\label{e:top}
+ \Lam=\exp\left(-\tfrac32\sum_{\mu}\omega_\mu\right)\ge e^{-C_0 V},
+\end{equation}
+where the sum counts spatial multiplicities and $0<\mu\le12$.
+
+\begin{lem}\label{l:cut}
+Fix $K$ large, then the auxiliary constant $A$ of the proof large, then $H>A+1$ large. Discard the part of each joint integral outside
+\begin{equation}\label{e:cut}
+ \mathcal D=\big\{ \|Fz\|,\|Fz'\|\le K\sqrt V,\ \|\xi\|\le H\sqrt V\big\}.
+\end{equation}
+For each operator the error in norm is at most $C\Lam e^{-c V}$, uniformly for $m\ge m_0(K,A,H)$ and $\beta\ge m^{10}$.
+\end{lem}
+\begin{proof}
+Throughout, constants may depend on fixed cutoffs. The linear strip estimate on the endpoint set $\cA=\{\|Fz\|\le K\sqrt V\}$ gives
+\[
+ \|z\|\le C_K m^{3/2}\sqrt V,\qquad
+ \max_e|z_e|\le C_K\sqrt{mV}.
+\]
+This set lies inside the chart for large $m$. In the other direction, if $\beta S(P)\le c_1 K^2 V$, the group estimate gives the same two bounds for the principal logs. For a word of bounded length the scaled logarithm of its product differs from the signed sum by at most $Cg$ times the squared sum of the input lengths. Bounded incidence of the spatial faces gives
+\[
+ \left\|g^{-1}\log P_{\mathrm{faces}}-Fz\right\|
+ \le Cg\,\max_e|z_e|\,\|z\|
+ \le C_K g m^2 V=o(\sqrt V).
+\]
+Since $\|g^{-1}\log P_{\mathrm{faces}}\|\le C\sqrt{\beta S(P)}$, choosing $c_1$ small gives $z\in\cA$. Each exterior endpoint therefore costs $e^{-c K^2 V}$ in operator norm by contraction of the convolution. The Gaussian convolution is also a contraction, and its exterior multiplier has the same bound. Choose $K$ large compared with \eqref{e:top}.
+
+Let $U_e=h_uP'_e h_v^{-1}P_e^{-1}$ and $u_e=g^{-1}\log U_e$. Fix a large constant $A$. On $\cA\times\cA$, suppose $\|u\|\le A\sqrt V$. On tree edges $U_e=h_uh_v^{-1}$. The root paths imply $\max_v |t_v|\le C A\sqrt{mV}$, by the distance triangle inequality and Cauchy--Schwarz. In particular the vertex logs are in a small scaled chart. A second-order Taylor estimate for each temporal word now gives
+\[
+ \|u-\xi\|\le C_{A,K}g\,m V\sqrt E=o(\sqrt V).
+\]
+The last relation uses $E=O(m^3)$ and $g\le m^{-5}$. Hence $\|\xi\|>H\sqrt V$ implies $\|u\|>A\sqrt V$ for $H>A+1$. Conversely, throughout $\mathcal D$ the tree identities express $t_v$ as sums of $\xi$ on paths, so that $\max_v|t_v|\le C H\sqrt{mV}$. All of $\mathcal D$ is in the chart.
+
+For the discarded Wilson fibre, $\beta\sum_e v(U_e)\ge c A^2 V$. Split the temporal exponent into two halves. Pointwise the omitted positive joint kernel is bounded by the kernel with temporal coefficient $\beta/2$ and the original endpoint multipliers, times
+\[
+ e^{-c A^2 V/2}\left(\frac{c_{\beta/2}}{c_\beta}\right)^E .
+\]
+This comparison is taken in Haar coordinates before the isometry. The remaining operator has norm at most one. The ratio of one-link normalizers is bounded uniformly, since
+\begin{equation}\label{e:c}
+ c_\beta=j_g(2\pi)^{3/2}(1+O(g^2)).
+\end{equation}
+Indeed, rescale the principal log by $g$ and use $1-\cos s\ge 2s^2/\pi^2$ on $[0,\pi]$. The mean value bound for the exponential and the estimates on $\cos$ and $\operatorname{sinc}^2$ bound the integrated error by $C g^2\int_{\R^3}(|z|^2+|z|^4)e^{-c|z|^2}\dd z$, plus the Gaussian chart tail.
+
+For the omitted Gaussian fibre the same splitting gives the factor $e^{-H^2V/4}2^{3E/2}$ and a normalized Gaussian convolution of double variance. In both comparisons, a pointwise upper bound by a nonnegative kernel bounds the operator norm by testing absolute values. With $A$ and then $H$ large enough, both costs are exponentially small relative to \eqref{e:top}.
+\end{proof}
+
+\section{An operator estimate for polynomial insertions}
+Let $\mathcal K[Q]$ denote the full Gaussian operator with polynomial $Q(z,z',t)$ inserted before the fibre integral. The conditional decomposition is
+\[
+ \xi=B^{\mathsf T}\Sigma^{-1/2}(x'-x)+\eta,
+ \qquad \eta\sim N(0,\Pi_{\ker B}),
+\]
+where the law of $\eta$ is independent of the endpoints. This follows by conditioning a standard Gaussian on $B\xi=z'-z$. After the decomposition, linear functions of $z,z',t$ are linear in $x,x',\eta$.
+
+Let $\mathcal Q$ be the endpoint precision matrix of the Gaussian kernel in whitened coordinates, so its exponent is $-\tfrac12\langle (x,x'),\mathcal Q(x,x')\rangle$. In each scalar mode the symmetric and antisymmetric eigenvalues are $\mu/2$ and $2+\mu/2$. For a real linear function $L=l\cdot(x,x')+h\cdot\eta$ set
+\[
+ a(L)^2=l^{\mathsf T}\mathcal Q^{-1}l+\|\Pi_{\ker B}h\|^2 .
+\]
+
+\begin{lem}\label{l:poly}
+For $d_0\ge1$ linear factors,
+\begin{equation}\label{e:poly}
+ \|\mathcal K[L_1\cdots L_{d_0}]\|
+ \le \Lam (C\sqrt{d_0})^{d_0}\prod_{i=1}^{d_0}a(L_i).
+\end{equation}
+A component of $z_e,z'_e$ or $t_v$ has $a\le C\sqrt m$. A component of $Fz,Fz'$ or $\xi$ has $a\le C$.
+\end{lem}
+\begin{proof}
+For a real linear exponent the normal moment formula for $\eta$ and completion of the square in $(x,x')$ translate the two endpoint variables independently. Translations on the full Lebesgue space are unitary, hence $\|\mathcal K[e^L]\|=\Lam e^{a(L)^2/2}$. For complex $u_i$ use the absolute kernel and the real linear exponent $\sum_i(\operatorname{Re}u_i)L_i$. The resulting bound is $\Lam\exp((\sum |u_i|a(L_i))^2/2)$. At fixed $m$ these kernels are analytic in Hilbert--Schmidt norm on compact polydiscs by Gaussian domination. Cauchy's estimate with radii $1/(\sqrt{d_0}\,a(L_i))$ gives \eqref{e:poly} as the coefficient of $\prod_i u_i$. Factors of zero size vanish. This proof takes place before imposing the simultaneous conjugation constraint.
+
+The endpoint quadratic form dominates $(\|Fz\|^2+\|Fz'\|^2)/2$. The linear strip estimate thus gives the chord and face bounds by duality. The precision form also dominates $\|x'-x\|^2$. The matrix $B^{\mathsf T}\Sigma^{-1/2}$ is an isometry and the conditional covariance a projection. Thus $a(w\cdot\xi)\le\sqrt 2\|w\|$. On a tree path, $t_v$ is a signed sum of at most $3m$ edge terms, proving the last bound.
+\end{proof}
+
+\section{Expansion on the cutoff set}
+For a word of at most four factors $\exp(gA_i)$ let $X=\sum_i A_i$ and $Y=\sum_{i<j} A_i\times A_j$. Quaternion multiplication, or the second-order Baker--Campbell--Hausdorff formula, gives
+\[
+ g^{-2}v\Big(\prod_i\exp(gA_i)\Big)
+ =\tfrac12|X|^2+g X\cdot Y+O\Big(g^2\sum_i |A_i|^4\Big)
+\]
+uniformly when $g\max_i|A_i|$ is small. This follows by the multivariate Taylor formula in a fixed neighbourhood of the identity, with the factor $1/2$ in the quadratic term from $1-\cos$. Use signed endpoint logs around every face and $(t_u,z'_e,-t_v,-z_e)$ on a temporal edge, with zero chord entries on the tree.
+
+On $\Dir$ all inputs satisfy $|A_i|\le C\sqrt{mV}$. The exact joint integrand divided by the Gaussian one is $e^{q+R}$, where $q=gP$ and $P$ is the sum of $-X\cdot Y$ for the temporal words and $-\tfrac12 X\cdot Y$ for each of the two sets of spatial words. In fact, the two chord half-densities and the vertex densities together supply $j_g^{d+V-1}=j_g^E$, which cancels the scale of the temporal normalizers in \eqref{e:c}. The remaining log-Jacobians are bounded by $C g^2$ times the sum of squared coordinates. Consequently one can choose a fixed $C_1$ so that
+\begin{equation}\label{e:U}
+ |R|\le b=g^2 U,\qquad
+ U=C_1\left(V+\sum_e(|z_e|^4+|z'_e|^4)+\sum_v|t_v|^4\right).
+\end{equation}
+All incidence degrees are bounded. The polynomial $U$ is nonnegative on the whole Gaussian space.
+
+Two sorts of bounds will be useful. First, on $\Dir$,
+\begin{equation}\label{e:sup}
+ |P|\le C m^{13/2},\qquad 0\le U\le C m^{11}.
+\end{equation}
+For $U$ this uses $V=O(m^3)$ and the preceding maximum bound. For $P$ the combined norm of all $X$ is at most $C\sqrt V$. Spatial cross products have combined $\ell^2$ norm at most $C\sqrt{mV}\,m^{3/2}\sqrt V$, using Lemma~\ref{l:strips} and bounded incidence. The same holds for temporal pairs containing a chord. For the remaining term use $t_u\times t_v=(t_u-t_v)\times t_v$ and $\|\nabla t\|\le\|\xi\|+\|z\|+\|z'\|\le C m^{3/2}\sqrt V$. Cauchy--Schwarz yields $C m^2 V^{3/2}$ as required.
+
+Second, for $j,l\ge0$, with $s=3j+4l$,
+\begin{equation}\label{e:mixed}
+ \|\mathcal K[P^j U^l]\|
+ \le\Lam\,(C\sqrt{s+1})^s (C m^4)^j(C m^5)^l .
+\end{equation}
+Indeed, for each cubic the factor $X$ is a face component or a component of $\xi$ and costs $O(1)$ in Lemma~\ref{l:poly}. The two other components each cost $O(\sqrt m)$. There are $O(V)$ terms, for a combined $O(m^4)$. Each quartic costs $O(m^2)$ and their sum costs $O(m^5)$, including the constant in \eqref{e:U}. Expanding the products and applying \eqref{e:poly} gives \eqref{e:mixed}. When $j$ is even the joint polynomial is nonnegative, so \eqref{e:mixed} also bounds the operator with the domain restricted to $\Dir$.
+
+\begin{proof}[Proof of the comparison in Theorem~\ref{t:main}]
+Let $\delta=g m^4$ and $\epsilon=g^2m^5$. Then $0<\delta\le m^{-1}$ and $0<\epsilon\le m^{-5}$. On the cutoff set,
+\begin{equation}\label{e:positive}
+ |e^{q+R}-1|
+ \le (|q|+b)e^{|q|+b}
+ \le 4\left(\delta+\frac{q^2}{4\delta}+b\right)\cosh(q)\cosh(b).
+\end{equation}
+This elementary majorization avoids any sign argument on a truncated cubic. Expand the two hyperbolic cosines up to total power $N=\lfloor m^{7/4}\rfloor$, keeping only even powers of each variable. The terms of total power $n\le N$ in the product have coefficients $1/(j!l!)$ for $j+l=n$ with $j,l$ even. Each of the three prefactors in \eqref{e:positive} preserves nonnegativity. The restricted integrals of these terms can therefore be enlarged to the full Gaussian domain, one polynomial at a time.
+
+For clarity, \eqref{e:mixed} bounds the sum at order $n$, divided by $\Lam$, by
+\[
+ C(\delta+\epsilon)(n+1)^3
+ \sum_{j+l=n}\frac{(C(n+1)^{3/2}\delta)^j
+                        (C(n+1)^2\epsilon)^l}{j!l!}.
+\]
+The three factors in the prefactor contribute respectively $\delta$, $O(\delta^2/\delta)$ and $O(\epsilon)$. The extra degree is at most six. For $n\ge1$, using $n!\ge(n/e)^n$ bounds the last sum by
+\[
+ \left[C\big(\sqrt{n+1}\,\delta+(n+1)\epsilon\big)\right]^n.
+\]
+The bracket is uniformly $O(m^{-1/8}+m^{-13/4})$ for $1\le n\le N$. Summing, including $n=0$, costs at most $C(\delta+\epsilon)\le C'\delta$.
+
+It remains to bound the omitted series on $\Dir$. By \eqref{e:sup}, $u=|q|+b\le C m^{3/2}$. The tail of the product of hyperbolic cosines is bounded by $e^u u^{N+1}/(N+1)!$. The prefactor is at most polynomial in $m$ even for very small $g$, since $q^2/\delta=gP^2/m^4\le C m^4$. Thus the remaining scalar factor is at most $C\exp(-c m^{7/4}\log m)$, and the remaining kernel is dominated by that factor times $K_{\rm G}$. Adding Lemma~\ref{l:cut} and restricting to invariants proves \eqref{e:main}.
+\end{proof}
+
+\section{The band and a bounded observable}\label{s:observable}
+\begin{proof}[Proof of the spectral assertion in Theorem~\ref{t:main}]
+The one-quantum modes transform under the adjoint representation of $\su$, with no invariant vector. Quadratic invariants contract two colour indices by the Euclidean scalar product. In the three spatial modes of stiffness $\mu_*$ their symmetric pairings span a six-dimensional singlet space. Its energy above the top is $2\omega_*$, which is exactly the displayed leading term in \eqref{e:gap}. The next possibilities cost at least $\min(\omega_*+\omega_{\rm next},3\omega_*)$. The limiting separation after multiplication by $m$ is at least $\pi(\sqrt3-\sqrt2)$.
+
+Under $\beta/m^{10}\to\infty$ the error in \eqref{e:main} is $o(m^{-1})$. The variational principle gives $\lambda_0/\Lam=1+o(m^{-1})$ and the same order of error after normalizing the two operators by their own top eigenvalues. The second eigenvalues are within $o(m^{-1})$ of one another and approach one. Taking their logarithms proves \eqref{e:gap}.
+\end{proof}
+
+\noindent At fixed cube size, the six-dimensional first singlet band and explicit gauge-invariant composite observables for it are given in \cite{sixscores}. The corollary below concerns the joint limit. It gives the stability of the band and the projection of one bounded observable.
+
+\begin{cor}\label{c:probe}
+Let $0<\eta_0<\pi(\sqrt3-\sqrt2)/2$. Put $c_*=2\sqrt2\,\pi$ and let $P_m$ be the spectral projection of $\T/\lambda_0$, on the physical space, for the interval $[e^{-(c_*+\eta_0)/m},e^{-(c_*-\eta_0)/m}]$. There is an explicit real gauge-invariant function $0\le f_m\le1$ with
+\[
+ \operatorname{rank}P_m=6\quad\text{for all sufficiently large }m,\qquad
+ \lim_{m\to\infty}\big\|P_m(f_m-\langle f_m\rangle_{\mathrm W})\Omega_{\mathrm W}\big\|^2=\frac{3}{64},
+\]
+where $\langle f_m\rangle_{\mathrm W}=\inner{\Omega_{\mathrm W}}{f_m\Omega_{\mathrm W}}$ and $\beta/m^{10}\to\infty$.
+\end{cor}
+\begin{proof}
+For the normalized transfers the band endpoints are $e^{-(2\sqrt2\pi\pm\eta_0)/m}$. Their distance to the Gaussian spectrum is bounded below by $c/m$. The same separation holds for a circle around the top of radius a sufficiently small fixed multiple of $1/m$. The resolvent identity on contours of length $O(m^{-1})$ at such distances gives $o(1)$ in norm for differences of the respective band and top projections. The rank is consequently stable. Choose the top vectors with nonnegative inner product.
+
+In one real unit direction of the lowest spatial eigenspace take the colour triplet of $x$ and multiply by $\sqrt{2p_*}$. Call the result $Y$. Set $f_m=e^{-|Y|^2/2}$ using the same function of the Wilson chord logs, defined arbitrarily and invariantly on the null cut locus. Under the squared Gaussian top vector $Y$ has three independent standard normal coordinates. The only degree-two component is along $(|Y|^2-3)/\sqrt6$. Its coefficient is
+\[
+ \frac{\E[(|Y|^2-3)e^{-|Y|^2/2}]}{\sqrt6}
+ =-\frac{3}{2^{5/2}\sqrt6}.
+\]
+Its square gives the asserted limit. The functions have norm at most one as multipliers, so the convergence of top vectors and band projections transfers this computation to the Wilson system.
+\end{proof}
+
+\noindent The function $f_m$ depends on $\beta$ through the scaled chord logs and on $m$ through the spatial mode. It involves chords throughout the cube and is not a local observable.
+
+\clearpage
+\section*{Reproducibility note on finite Gaussian cubes}
+The file \refcode{check_geometry.py} constructs the edge, chord, tree and face matrices for four small cubes. It obtains $B$ by inverting the integer matrix $[J,\nabla]$ numerically, rounding to an integer matrix and checking the inverse product with integer arithmetic. It checks $FB=\curl$ and the equality of the two face Gram matrices directly. A second calculation uses the tensor spectrum of Section~3.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & vertices & edges & chords & $\mu_*$ & $2m\omega_*$\\
+\midrule
+2 &27 &54 &28 &2.000000 &5.267832\\
+3 &64 &144 &81 &1.171573 &6.213024\\
+4 &125 &300 &176 &0.763932 &6.786891\\
+5 &216 &540 &325 &0.535898 &7.166182\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the recorded run the largest absolute discrepancy between the two sorted stiffness spectra was below $4\times10^{-14}$. A rerun with another NumPy version gave a value below $8\times10^{-14}$. The first spatial multiplicity was three in each case. The singlet energy in the last column includes the factor two from the absence of one-quantum singlets. It is an energy of the Gaussian reference.
+
+The same script checks the square of the radial Hermite coefficient by numerical integration on $[0,12]$ with a 120-point Gauss--Legendre rule. To twelve decimal places the computed value is $0.046875000000$. The exact calculation in the corollary supplies the proof. Neither of these finite checks evaluates the interacting Wilson kernel or proves the uniform error bound.
+
+\paragraph{How to reproduce.}
+Run \refcode{python3 check_geometry.py} with NumPy installed. The accompanying text file records one run. Numerical roundoff can vary with the linear algebra library. The separate script \refcode{check_cubic.py} uses rational coefficients to multiply the truncated quaternion words of lengths one to four. It checks every monomial of degree at most three against the formula of Section~5. These local algebra tests have no bearing on the uniformity of the remainder.
+
+\paragraph{Scope and provenance.}
+The leading fixed-cube formula and the tree description have the antecedent in \cite{four}. The note \cite{openbox} has priority for the joint limit on growing open cubes and for its leading gap. The author did not know of that note when this work was carried out. It was found in a later literature check, on 22 December 2026. The project files contain no mention of it, but the argument was produced with AI systems and we cannot establish what public material they had access to. The comparison with error $m^4/\sqrt\beta$, its proof by polynomial insertions and the overlap calculation in the joint limit were developed in this project. We have not found them elsewhere, which is not a proof of novelty. The common cutoff and the positive majorant \eqref{e:positive} give a self-contained version of the argument. This is an analytical manuscript.
+
+\paragraph{Formal verification.}
+Theorem~\ref{t:main} and Corollary~\ref{c:probe} have been formalized and verified in Lean 4 with Mathlib, with no additional hypotheses and using only the standard axioms \refcode{propext}, \refcode{Classical.choice} and \refcode{Quot.sound}. The bound \eqref{e:main} is \refcode{P4.formula_one_op}, stated for bounded operators on the invariant subspace with the kernel \eqref{e:Gaussian}. The limit \eqref{e:gap} for the two largest eigenvalues is \refcode{P4.formula_two_eig}, and the corollary is \refcode{P4.corollary_five}, both in $\varepsilon$--$\delta$ form. The code uses Lean 4.32.0 and Mathlib at revision \refcode{81a5d257}, and accompanies this manuscript.
+
+The formal proofs differ in places from those given in this paper. In particular, the corollary is proved there without resolvent contours, the insertion estimate uses real exponential bounds in place of the Cauchy estimate in Lemma~\ref{l:poly}, and the lower bound on $\Lam$ in the cutoff does not use the spectrum. The written argument is therefore not itself verified. The following statements of the paper are not formalized, and the formal proofs do not need them: that $\T$ is a positive contraction, the complete list of curl eigenvalues in Section~3, the $\ell^2$ estimate on the group in Lemma~\ref{l:strips}, and the remark that $f_m$ is not local. The formalization takes $\su$ to be the group of unit quaternions and uses real function spaces.
+
+The Lean code was written by AI. A separate AI session compared the formal statements with the text and recompiled the code. No expert has reviewed the code or that comparison. Lean does not certify that the formal statements express the intended mathematics, nor the novelty of the result. Like the theorem, the formal statement is asymptotic and gives no information for a given cube.
+
+\section*{Use of generative AI and author contribution}
+The author is an undergraduate student in physics and not a specialist in this field. The author managed the work of generative AI systems, Astra 6.3 and Claude Opus 5.6, directing them where possible. The proofs, the Lean code, the scripts and the text of this manuscript were produced with AI. OpenAI Codex assisted with the reorganization of the proof, literature comparison, scripts and drafting. Claude Opus 5.6 was also used to check the proof and the citations and to prepare this revision. The Lean code was written, and compared with the text, by separate Claude sessions.
+
+The author checked the output by comparing the AI systems with one another and by rereading the steps. These checks are not an expert verification of the mathematics. The Lean kernel has checked the formal versions of Theorem~\ref{t:main} and Corollary~\ref{c:probe}, within the limits stated above. The written argument, the interpretation of the formal statements and the comparison with earlier work do not have that guarantee. No expert has reviewed the manuscript or the Lean code, and the manuscript has not undergone peer review. The AI systems are not authors. The author takes responsibility for the content.
+
+\section*{Conflicts of interest and funding}
+The author declares no conflicts of interest. This work received no external funding.
+
+\begin{thebibliography}{9}\small
+\bibitem{luscher} M. Lüscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{four} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov, I. J. Sessford and S. Singha Roy,
+\href{https://www.preprints.org/frontend/manuscript/45164ff2d060ed374e9d7894f6574814/download_pub\#page=196}{Preprints 202611.1282, v2, Appendix N, Theorem A10} (2026), PDF p.~196 (printed p.~195). See also
+\href{https://www.preprints.org/frontend/manuscript/5d32494805c6a439438e12fb9593307a/download_pub\#page=271}{v3, Theorem N.2}, PDF p.~271 (printed p.~270), and
+\href{https://www.preprints.org/frontend/manuscript/5c467272db9204bb3620400f925378c7/download_pub\#page=357}{v4}, \emph{Proof of the Yang--Mills Mass Gap from a Finite-Volume Bound}, 8 December 2026, Theorem A9, PDF p.~357 (printed p.~356),
+\href{https://doi.org/10.20944/preprints202611.1282.v4}{doi:10.20944/preprints202611.1282.v4}. A version 5, \emph{Proof of the Yang--Mills Mass Gap from Finite Tori}, was posted on 23 December 2026 (\href{https://doi.org/10.20944/preprints202611.1282.v5}{doi:10.20944/preprints202611.1282.v5}). Its Theorem A9, PDF p.~364 (printed p.~363), has the same statement.
+\bibitem{tube} whitelok,
+\href{https://rstation.ai/problems/yang_mills/papers/9}{How the gauge-invariant decay rate changes with the width of an open $\su$ Wilson tube},
+rStation research note, 4 December 2026.
+\bibitem{openbox} nihilist-narwhal/yang-mills,
+\href{https://github.com/nihilist-narwhal/yang-mills/blob/59c70c78b23b2ff78afe2571e5dcda1a986dd7ff/open-box.md}{Near contraction for the full transfer on an open spatial box}, \refcode{open-box.md}, revision \refcode{59c70c7}, 17 December 2026. Consulted on 22 December 2026. The repository was no longer publicly accessible on 23 December 2026.
+\bibitem{sixscores} nihilist-narwhal/yang-mills,
+\href{https://github.com/nihilist-narwhal/yang-mills/blob/d968cf19d822f94b5f8b382d8cee5ca5777e5115/E23-cube.md}{E23. Which detectors survive when the spatial box grows?}, \refcode{E23-cube.md}, revision \refcode{d968cf1}, 17 December 2026. Consulted on 22 December 2026. The repository was no longer publicly accessible on 23 December 2026.
+\end{thebibliography}
+\end{document}
+

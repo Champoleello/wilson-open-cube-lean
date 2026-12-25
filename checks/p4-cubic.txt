@@ -1,0 +1,5 @@
+1 factors: quadratic terms 3 cubic terms 0 PASS
+2 factors: quadratic terms 9 cubic terms 0 PASS
+3 factors: quadratic terms 18 cubic terms 6 PASS
+4 factors: quadratic terms 30 cubic terms 24 PASS
+squared probe coefficient: 3/64 PASS

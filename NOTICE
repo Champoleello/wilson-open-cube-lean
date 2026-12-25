@@ -1,0 +1,16 @@
+The weak-coupling Wilson transfer on growing open SU(2) cubes: Lean 4 code and manuscript
+Version 1.0.0
+
+Copyright 2026 Andrea Lelio Ciampolillo
+
+The software (the Lean files, the scripts and logs in checks/ and logs/, and the
+build configuration) is licensed under the Apache License, Version 2.0. See LICENSE.
+
+The manuscript (paper/p4.tex, paper/p4.pdf) is separate from the software license.
+It is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See paper/LICENSE and https://creativecommons.org/licenses/by/4.0/.
+
+The proofs, code, scripts and manuscript were produced with generative AI under
+the author's direction, as described in README.md.
+
+Mathlib is a build dependency and is not included here. It has its own license.

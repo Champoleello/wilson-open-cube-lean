@@ -4,6 +4,8 @@
 
 Andrea Lelio Ciampolillo · 1.0.0 · Lean 4 code and preprint manuscript · December 2026
 
+Archived on Zenodo: [doi:10.5281/zenodo.25634926](https://doi.org/10.5281/zenodo.25634926) (version 1.0.0). The DOI for all versions is [10.5281/zenodo.25634925](https://doi.org/10.5281/zenodo.25634925).
+
 [Paper](paper/p4.pdf) · [LaTeX](paper/p4.tex) · [Citation](CITATION.cff) · [Licenses](NOTICE)
 
 ## Result

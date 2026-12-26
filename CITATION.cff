@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. It has not been peer reviewed."
-title: "The weak-coupling Wilson transfer on growing open SU(2) cubes: Lean 4 code and manuscript"
+title: "The weak-coupling Wilson transfer on growing open SU(2) cubes: Lean 4 code and manuscripts"
 type: software
-version: "1.0.0"
-doi: 10.5281/zenodo.25634926
-date-released: 2026-12-25
+version: "2.0.0"
+doi: 10.5281/zenodo.25634925
+date-released: 2026-12-26
 repository-code: "https://github.com/Champoleello/wilson-open-cube-lean"
 authors:
   - family-names: "Ciampolillo"
@@ -12,8 +12,9 @@ authors:
     affiliation: "University of Turin, Italy"
 license: Apache-2.0
 abstract: >-
-  Lean 4 verification of Theorem 1 and Corollary 5 of the accompanying manuscript, on the SU(2) Wilson
-  transfer on growing cubes with free boundary, in an ultraweak joint limit. The gap is a finite-size
+  Lean 4 verification of Theorem 1 and Corollary 5 of the version 1 manuscript, on the SU(2) Wilson
+  transfer on growing cubes with free boundary, in an ultraweak joint limit. Version 2 extends the
+  window from beta/m^10 to beta/m^4 with a written proof that is not verified in Lean. The gap is a finite-size
   effect. This is not a proof of the Yang-Mills mass gap. Proofs, code and text were produced with
   generative AI under the author's direction. No expert has reviewed them.
 keywords:

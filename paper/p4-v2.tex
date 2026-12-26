@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=16pt,headsep=11mm,footskip=14mm]{geometry}
+\usepackage{array,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{182936}
+\definecolor{blue}{HTML}{135965}
+\definecolor{faint}{HTML}{53636C}
+\hypersetup{linkcolor=blue,urlcolor=blue,citecolor=blue,
+ pdfauthor={Andrea Lelio Ciampolillo},pdftitle={The weak-coupling Wilson transfer on growing open SU(2) cubes: comparison in transverse gauge (version 2)}}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{14pt}
+\allowdisplaybreaks[1]
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{blue}Wilson transfer on growing open cubes}
+\fancyhead[R]{\footnotesize\sffamily\color{faint}A.\,L. Ciampolillo}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}Version 2.0.0, preprint, not peer reviewed \enspace / \enspace December 2026 \enspace / \enspace CC BY 4.0}
+\fancyfoot[R]{\sffamily\small\color{blue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\refcode}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\articletop}[3]{\thispagestyle{first}
+\noindent{\small\sffamily\bfseries\color{blue}#1}\par
+\vspace{2mm}\noindent{\fontsize{21.5}{25.5}\selectfont\bfseries\color{ink}#2\par}
+\vspace{2mm}\noindent{\large Andrea Lelio Ciampolillo}\hfill
+{\small\color{faint}Version 2.0.0, December 2026}\par\vspace{1mm}
+\noindent{\small Undergraduate student in Physics, University of Turin, Italy\par
+\noindent Correspondence: \href{mailto:andrea.ciampolillo@edu.unito.it}{andrea.ciampolillo@edu.unito.it}\par}\vspace{3mm}
+{\color{blue}\hrule height .65pt}\vspace{3mm}
+\begingroup\small\noindent\textbf{Abstract.} #3\par\endgroup\vspace{2mm}}
+\raggedbottom
+\begin{document}
+\newcommand{\T}{T_{\mathrm W}}
+\newcommand{\G}{T_{\mathrm G}}
+\newcommand{\Lam}{\Lambda_{\mathrm G}}
+\newcommand{\curl}{\mathrm d_1}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\Dir}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ent}{\mathrm H}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\av}{\mathrm{av}}
+\articletop{MATHEMATICAL PHYSICS \enspace / \enspace LATTICE GAUGE THEORY}
+{The weak-coupling Wilson transfer\\on growing open $\su$ cubes\\[1mm]{\fontsize{12.5}{15}\selectfont Version 2: comparison in transverse gauge for $\beta\gg m^4$}}
+{We consider the isotropic Wilson transfer on a spatial cube of side $m$ with open boundary and impose Gauss invariance at every vertex. Version 1 of this paper showed that the first physical excitation energy is $4\arsinh(\sqrt2\sin(\pi/(2(m+1))))+o(m^{-1})$ when $m\to\infty$ and $\beta/m^{10}\to\infty$. That statement has been verified in Lean, and an earlier public note had already derived the same gap in the same window. Here we give a written proof of the same asymptotics in the larger window $\beta/m^4\to\infty$, with error $O(m^3/\beta)$ up to an exponentially small term. For $\beta\ge C_*m^4$ with a large fixed $C_*$ the gap is at least $c/m$. The first singlet band keeps rank six, and a bounded gauge-invariant function has limiting squared projection $3/64$ on it. The new argument uses a transverse gauge on the whole cube, an entropy inequality for the Gaussian kernel and a comparison relative to the excitation energy. \textbf{The extension to $m^4$ is not verified in Lean and no expert has reviewed it.} The gap closes like $1/m$ and is a finite-size effect. The result concerns an ultraweak joint limit with free boundary. It gives nothing on periodic boxes, at logarithmic tuning, or for a physical mass gap. The proofs were produced with generative AI under the author's direction.}
+
+\section{Results and their status}\label{s:results}
+For each fixed open cube, Bhattacharjee et al.\ \cite{four} compute the limiting singlet gap as the Wilson coefficient tends to infinity. The question here is how fast the coefficient must grow along a sequence of growing cubes. Several public notes had treated this question before version 1 of this paper \cite{vone}. The earliest we know is \cite{hennessy}, for $m\le\beta^\eta$ with a fixed $\eta<1/44$, which includes the six lowest singlet levels. The note \cite{yeung} derives the same gap with error $O(m^4/\sqrt\beta)$ for $\beta\ge Cm^8$, hence under $\beta/m^{10}\to\infty$. The note \cite{openbox} requires $\beta/(m^{16}\log^3\beta)\to\infty$. Version 1 has the window $\beta/m^{10}\to\infty$, so its window and the order of its error were already in \cite{yeung}. The joint limit, its leading gap and the window $\beta\gg m^{10}$ are therefore not new. What is proposed here is the larger sufficient window $\beta\gg m^4$.
+
+\paragraph{Model.}
+Write $V=(m+1)^3$ for the vertex count of $\{0,\ldots,m\}^3$, with $m\ge2$, and use one positively oriented link for each of the $E=3m(m+1)^2$ nearest-neighbour edges. Let $v(U)=1-\tfrac12\operatorname{Re}\Tr U$ and
+\[
+ S(U)=\sum_{p}v(U_p),\qquad
+ c_\beta=\int_{\su}e^{-\beta v(h)}\dd h,\qquad
+ k_\beta(h)=c_\beta^{-1}e^{-\beta v(h)} .
+\]
+Each elementary spatial square occurs once and Haar measures have total mass one. On $L^2(\su^E)$ let $D_\beta$ be convolution by the product of $k_\beta$ on the links, and let $M_\beta$ multiply by $e^{-\beta S/2}$. The transfer $\T=M_\beta D_\beta M_\beta$ acts on functions invariant under $U_{uv}\mapsto h_uU_{uv}h_v^{-1}$ for every vertex, boundary vertices included. It is a positive self-adjoint contraction with a simple top eigenvalue \cite{luscher}. Let $\lambda_0>\lambda_1$ be its two largest eigenvalues on this physical space and $\Omega_{\mathrm W}$ the positive unit top vector. The normalization of $\beta$ is the one of \cite{vone}. Put
+\[
+ g=\beta^{-1/2},\qquad \alpha=g\,m^2=(m^4/\beta)^{1/2},\qquad
+ \omega_*=2\arsinh\!\Big(\sqrt2\sin\frac{\pi}{2(m+1)}\Big).
+\]
+
+\begin{thm}[Version 1, verified in Lean]\label{t:A}
+If $m\to\infty$ and $\beta/m^{10}\to\infty$, then $\log(\lambda_0/\lambda_1)=2\omega_*+o(m^{-1})$.
+\end{thm}
+
+\begin{thm}[New, on paper only]\label{t:B}
+There are constants $c,C,C_*>0$ and $m_0$ such that, for $m\ge m_0$ and $\beta\ge C_*m^4$,
+\begin{equation}\label{e:rate}
+ \big|\log(\lambda_0/\lambda_1)-2\omega_*\big|\le C\Big(\frac{m^3}{\beta}+e^{-cV}\Big),
+ \qquad \log(\lambda_0/\lambda_1)\ge\frac cm .
+\end{equation}
+In particular $\log(\lambda_0/\lambda_1)=2\omega_*+o(m^{-1})$ whenever $m\to\infty$ and $\beta/m^4\to\infty$.
+\end{thm}
+
+\begin{cor}[New, on paper only]\label{c:B}
+Let $c_*=2\sqrt2\,\pi$ and $0<\eta_0<\pi(\sqrt3-\sqrt2)/2$. Let $P_m$ be the spectral projection of $\T/\lambda_0$ on the physical space for the interval $[e^{-(c_*+\eta_0)/m},e^{-(c_*-\eta_0)/m}]$. If $m\to\infty$ and $\beta/m^4\to\infty$, then $\operatorname{rank}P_m=6$ for all large $m$, and there is a gauge-invariant function $0\le f_m\le1$ with
+\[
+ \lim_{m\to\infty}\big\|P_m(f_m-\langle f_m\rangle_{\mathrm W})\Omega_{\mathrm W}\big\|^2=\frac3{64},\qquad
+ \langle f_m\rangle_{\mathrm W}=\inner{\Omega_{\mathrm W}}{f_m\Omega_{\mathrm W}} .
+\]
+\end{cor}
+
+\noindent The constants are not explicit and $m_0$ may be very large. The function $f_m$ is built from the transverse coordinate of Section~\ref{s:chart}. It is not the function of \cite{vone}, which is built from rooted chords, although the limit is the same.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{0.36\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
+\toprule
+Statement & Window & Status\\
+\midrule
+Operator bound and gap, Theorem~1 of \cite{vone} & $\beta\ge m^{10}$ and $\beta/m^{10}\to\infty$ & Lean 4, standard axioms\\
+Rank six and $3/64$, corollary of \cite{vone} & $\beta/m^{10}\to\infty$ & Lean 4, standard axioms\\
+Theorem~\ref{t:B}, Corollary~\ref{c:B} & $\beta\ge C_*m^4$ and $\beta/m^4\to\infty$ & On paper only. The source argument was checked once and this text was re-read once, both times by the same AI model. No Lean, no expert\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The proof of Theorem~\ref{t:A} is in \cite{vone} and is not repeated. Nothing below uses it, apart from the elementary Gaussian spectrum recalled in Section~\ref{s:gauss}.
+
+\paragraph{Where the exponent comes from.}
+Version 1 works in rooted chords, whose variance grows like $m$, and needs an operator error $o(m^{-1})$. Three changes lead to $m^4$. In transverse gauge every link variable has bounded variance. The exponential of the cubic term is controlled by an entropy inequality in place of a truncated series. Finally, the error is measured relative to the energy, so that a bound $C\alpha$ suffices, where version 1 needed $o(m^{-1})$. The condition $\beta\gg m^4$ is the one that makes the transverse gauge available on the relevant configurations. Their action $S$ is of order $m^3/\beta$, and Proposition~\ref{p:gauge} requires $mS$ to be small.
+
+\paragraph{Conventions.}
+Norms of functions on vertices, links and faces are $\ell^p$ norms for counting measure. $C,c$ are positive constants that do not depend on $m$ or $\beta$ and may change. For a vertex function $f$ and a link $e=uv$ let $(df)_e=f_u-f_v$. Let $\curl$ be the oriented sum around faces, $\Delta=d^*d$, $X=\ker d^*$ on links and $H$ the mean-zero vertex functions. Lie algebra valued fields have three real components, on which these maps act separately. We identify $\su$ with unit quaternions and its Lie algebra with imaginary quaternions, so that $|x|$ is the distance of $e^x$ from $1$ for $|x|\le\pi$, and $\log(e^xe^y)=x+y+x\times y+\cdots$.
+
+\section{Linear estimates on the open cube}\label{s:linear}
+\begin{lem}\label{l:lin}
+For $b\in X$ and $t\in H$,
+\begin{equation}\label{e:lin}
+ \|b\|_6+m^{-1}\|b\|_2\le C\|\curl b\|_2,\qquad
+ \|t\|_6+m^{-1}\|t\|_2\le C\|dt\|_2 .
+\end{equation}
+Consequently $\|\cdot\|_\infty\le\|\cdot\|_6$ is bounded by the same right sides, $\|\cdot\|_4$ by $Cm^{1/4}$ times them and $\|\cdot\|_3$ by $Cm^{1/2}$ times them. Moreover $|t_x-t_y|\le Cm^{1/2}\|dt\|_6$, and this holds with $m$ replaced by $L$ on boxes with side lengths between $L/2$ and $L$.
+\end{lem}
+\begin{proof}
+For vertices, trilinear interpolation on unit cubes makes the discrete $\ell^p$ norms of $t$ and $dt$ comparable with the continuous ones for $p=2,6$. Poincar\'e, Sobolev and Morrey inequalities on a box of comparable sides, after rescaling, give the claims.
+
+For links use the singular bases of the one-dimensional difference. It has singular values $s_j=2\sin(\pi j/(2(m+1)))$, with sine functions on the edges for $1\le j\le m$ and cosine functions on the vertices for $0\le j\le m$. Expand the component $b_i$ in sines along axis $i$ and cosines along the other axes. In the block $k$ the maps $d$ and $\curl$ become multiplication by, and exterior product with, the vector $s(k)=(s_{k_1},s_{k_2},s_{k_3})$ on the axes with positive index. If $d^*b=0$, then $\hat b(k)\perp s(k)$, so $|s(k)\wedge\hat b(k)|=|s(k)||\hat b(k)|$ and
+\[
+ \sum_i\|\nabla b_i\|_2^2\le\sum_k|s(k)|^2|\hat b(k)|^2=\|\curl b\|_2^2 .
+\]
+There is no zero-frequency block for links, hence $|s(k)|\ge s_1\ge c/m$ and $\|b\|_2\le Cm\|\curl b\|_2$. The Sobolev inequality $\|f\|_6\le C(\|\nabla f\|_2+m^{-1}\|f\|_2)$ on each grid of links finishes the proof. The norms for $p=3,4$ follow by interpolation between $2$ and $6$.
+\end{proof}
+
+\begin{lem}\label{l:cz}
+On the open cube with $L$ sites per axis, $\|d\Delta^+d^*\|_{\ell^6\to\ell^6}\le C$ uniformly in $L$.
+\end{lem}
+\begin{proof}
+Reflect the cube about the half-integer points outside its faces, to a torus of period $2L$. Extend vertex functions evenly. Extend the link component $b_i$ oddly along axis $i$, evenly along the others, and set it to zero on links crossing a reflection plane. These extensions multiply $\ell^p$ norms by a fixed constant and commute with $d$ and $d^*$. By uniqueness of the mean-zero solution they intertwine $d\Delta^+d^*$ with the periodic operator, which has the matrix multiplier
+\[
+ M_{ij}(p)=\frac{\delta_i(p)\overline{\delta_j(p)}}{\sum_l|\delta_l(p)|^2}\quad(p\ne0),\qquad M(0)=0,\qquad \delta_i(p)=1-e^{\mathrm ip_i},
+\]
+up to conjugation conventions. It is a projection for each $p$, so the $\ell^2$ norm is at most one. Away from $p=0$ its derivatives of order $a$ are $O(|p|^{-a})$. Cut $M$ smoothly into dyadic shells $|p|\asymp1/r$ with $1\le r\le cL$, leaving a bounded number of modes with $|p|\le C/L$. Integration by parts bounds the kernel on $\Z^3$ of one shell by $C_Nr^{-3}(1+|x|/r)^{-N}$ and its unit differences by $r^{-1}$ times this. Poisson summation over $2L\Z^3$ preserves both bounds with the torus distance. The remaining modes contribute $O(L^{-3})$ and $O(L^{-4})$. Summing over shells, the full kernel satisfies
+\[
+ |k(x)|\le C(1+|x|)^{-3},\qquad |k(x+e_i)-k(x)|\le C(1+|x|)^{-4} .
+\]
+The discrete tori are spaces of homogeneous type with uniform doubling constant. The Calder\'on--Zygmund theorem on such spaces \cite{cw}, applied to $k$ and its adjoint, gives the bound with a constant that depends only on the constants above.
+\end{proof}
+
+\section{Small action gives a global transverse gauge}\label{s:gauge}
+\begin{prop}\label{p:gauge}
+There are $c_0,C_0>0$ such that for every $L\ge1$ and every configuration $U$ on the open cube with $L$ sites per axis and $L\,S(U)\le c_0$ there is a gauge $h$ with
+\[
+ h_xU_{xy}h_y^{-1}=e^{v_{xy}},\qquad d^*v=0,\qquad
+ \|v\|_6+\|\curl v\|_2\le C_0\sqrt{S(U)},
+\]
+where all $v_{xy}$ are small principal logarithms.
+\end{prop}
+\begin{proof}
+\emph{Step 1, improvement.} Let $v$ be a transverse logarithm of $U$ in some gauge, with $\sqrt L\|v\|_6\le\epsilon_1$. Taylor expansion of the face holonomies, whose logarithms are bounded in $\ell^2$ by $C\sqrt S$, gives $\|\curl v\|_2\le C\sqrt S+C\|v\|_4^2$. H\"older's inequality gives $\|v\|_4^2\le C\sqrt L\|v\|_6^2$, and $\|v\|_6\le C\|\curl v\|_2$ by \eqref{e:lin}. For $\epsilon_1$ small and fixed the quadratic term is absorbed, and the last bound of the proposition holds with a constant $C_0$ independent of how $v$ was found.
+
+\emph{Step 2, from any small logarithm to a transverse one.} Let $w$ be a logarithm with $\sqrt L\|w\|_6\le\epsilon_2$, and apply the gauge $e^\phi$ with $\phi\in H$. The new logarithm on $xy$ is
+\[
+ \log(e^{\phi_x}e^{w}e^{-\phi_y})=w+d\phi+J(\phi_x,d\phi,w).
+\]
+$J$ is analytic, of degree at least two, and vanishes when $(\phi_x,d\phi)=0$ and when $(d\phi,w)=0$. Every monomial of $J$ thus contains a factor $d\phi$ or $w$, and another factor among $\phi_x,d\phi,w$, with at least one factor $\phi_x$ or $d\phi$. Put one factor $d\phi$ or $w$ in $\ell^6$ and the others in the supremum norm. On the ball $\|d\phi\|_6\le M\|w\|_6$, Lemma~\ref{l:lin} gives $\|\phi\|_\infty\le C\sqrt L\|d\phi\|_6$, and
+\[
+ \|J(\phi)-J(\psi)\|_6\le C_M\sqrt L\|w\|_6\,\|d\phi-d\psi\|_6,\qquad J(0)=0 .
+\]
+With $\mathsf P=d\Delta^+d^*$, the condition $d^*(w+d\phi+J)=0$ is the fixed point equation $d\phi=-\mathsf P(w+J(\phi))$. By Lemma~\ref{l:cz} the right side is a contraction of this ball for $M=2\|\mathsf P\|_{6\to6}+1$ and $\epsilon_2$ small. We obtain a transverse logarithm with $\|v\|_6\le C_1\|w\|_6$. Take $\epsilon_2$ so small that Step~1 applies to it.
+
+\emph{Step 3, bounded side.} For $L\le32$ set the links of a rooted tree to the identity. Every other link is a product of a bounded number of conjugated face holonomies, so its logarithm is at most $C\sqrt S$. Steps 2 and 1 apply if $c_0$ is small.
+
+\emph{Step 4, induction on $L$.} For $L>32$ cover the cube by the eight corner cubes $Q_\gamma$ of side $\lceil3L/4\rceil$. Each satisfies the hypothesis, so there are gauges $h_\gamma$ and logarithms $v_\gamma$ with the bound $C_0\sqrt S$. Multiply each $h_\gamma$ by a constant so that all agree at one vertex of the common central intersection. This does not affect transversality. On an overlap, $r=h_\gamma h_\delta^{-1}$ satisfies $r_y=e^{-v_{\gamma,xy}}r_xe^{v_{\delta,xy}}$. Hence $\|dr\|_6\le CC_0\sqrt S$, and $\sup|r-1|\le CC_0\sqrt{LS}$ by Lemma~\ref{l:lin} on the overlap.
+
+Choose a product partition of unity $\chi_\gamma$ with $|d\chi_\gamma|\le C/L$, such that both ends of a link belong to $Q_\gamma$ if $\chi_\gamma$ is nonzero at one of them. Let $h=q/|q|$ with $q=\sum_\gamma\chi_\gamma h_\gamma$ in the quaternions. The transitions are within $1/4$ of $1$ for $c_0$ small, so $|q|\ge3/4$. On a given link fix one active $\delta$ and write $r_{\gamma\delta}=h_\gamma h_\delta^{-1}$. The increment of $\sum_\gamma\chi_\gamma r_{\gamma\delta}$ is
+\[
+ \sum_\gamma\chi_\gamma(x)\big(r_{\gamma\delta}(x)-r_{\gamma\delta}(y)\big)
+ +\sum_\gamma\big(\chi_\gamma(x)-\chi_\gamma(y)\big)\big(r_{\gamma\delta}(y)-1\big),
+\]
+because $\sum_\gamma d\chi_\gamma=0$. In $\ell^6$ the first sum costs $CC_0\sqrt S$. The second costs $CL^{-1}\cdot C_0\sqrt{LS}\cdot L^{1/2}=CC_0\sqrt S$. Normalization is Lipschitz here. Thus $U$ has in the gauge $h$ a logarithm $w$ with $\|w\|_6\le C_2C_0\sqrt S$. If $c_0$ is small depending on $C_0,C_1,C_2$, Steps 2 and 1 apply and restore the same constant $C_0$. All thresholds are fixed before $L$, so the induction closes.
+\end{proof}
+
+\section{The transverse chart and its measure}\label{s:chart}
+Fix a large constant $K$ and let
+\[
+ \cA_K=\{a\in X\otimes\R^3:\ \|\curl a\|_2\le K\sqrt V\},\qquad U_e=e^{ga_e}.
+\]
+By Lemma~\ref{l:lin}, for $a\in\cA_K$,
+\begin{equation}\label{e:small}
+ g\|a\|_3\le C_K\alpha,\qquad g\|a\|_\infty\le C_K\alpha m^{-1/2},\qquad g^2V\le C\alpha^2/m .
+\end{equation}
+
+\begin{lem}\label{l:unique}
+If $\alpha$ is small depending on $K$, and $a,a'\in\cA_K$ represent gauge equivalent configurations, then $a'=\Ad_ra$ for a constant $r\in\su$, and the gauge transformation is constant.
+\end{lem}
+\begin{proof}
+Let $\Phi_a(h)=\sum_{e=uv}\operatorname{dist}(1,h_ue^{ga_e}h_v^{-1})^2$. We show $\Phi_a(h)-\Phi_a(1)\ge c\|dh\|_2^2$ for every $h$. Conjugating by $h_v$, the summand is $\operatorname{dist}(1,e^{x}q)^2$ with $x=ga_e$, $q=h_v^{-1}h_u$. For small $x$ and all unitary $q$,
+\[
+ \operatorname{dist}(1,e^xq)^2-|x|^2\ge2x\cdot\operatorname{Im}q+c|1-q|^2 .
+\]
+Near $q=1$ this holds since in the coordinate $\log q$ the function has gradient $2x$ and Hessian bounded below, while replacing $\log q$ by $\operatorname{Im}q$ costs $O(|x||1-q|^3)$. For $q$ away from $1$ it holds at $x=0$, and for small $x$ by continuity. In the linear term write $\operatorname{Im}q=\operatorname{Im}(\bar h_v(h_u-h_v))$ and subtract from $\bar h_v$ the conjugate of the mean $h_\av$. The subtracted part sums to zero because $d^*a=0$. By H\"older and \eqref{e:lin} the rest is at most
+$2g\|a\|_3\|h-h_\av\|_6\|dh\|_2\le C_K\alpha\|dh\|_2^2$, which is absorbed.
+
+If $h$ takes $a$ to $a'$, then $\Phi_{a'}(1)=\Phi_a(h)\ge\Phi_a(1)+c\|dh\|_2^2$. Exchanging $a$ and $a'$ gives the reverse inequality, so $dh=0$.
+\end{proof}
+
+Let $d_c=E-V+1=\dim X$, let $\tau=\det{}'\Delta/V$ be the number of spanning trees and $j_g=g^3/(2\pi^2)$.
+
+\begin{lem}\label{l:jac}
+For $\alpha$ small, the map from rooted gauges and $\cA_K$ to $\su^E$ is a diffeomorphism onto its image. In terms of product Haar probability on rooted gauges and Lebesgue measure $\dd a$ on $X\otimes\R^3$, Haar measure on $\su^E$ has there the density
+\begin{equation}\label{e:J}
+ J(a)=j_g^{d_c}\,\tau^{3/2}\,e^{R_1(a)},\qquad |R_1(a)|\le C_Kg^2\|a\|_2^2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Injectivity is Lemma~\ref{l:unique}. By invariance under the gauge group the Jacobian may be computed at $h=1$. In logarithmic link coordinates $x=ga$, an infinitesimal gauge transformation $f$ gives the variation
+\[
+ L_xf=df+L^{(1)}_xf+L^{(2)}_xf ,
+\]
+where $L^{(1)}_xf$ is half the sum of the commutators of $f_u$ and $f_v$ with $x_e$, and the coefficients of $L^{(2)}_x$ on $f_u,f_v$ are $O(|x_e|^2)$. For constant $f$ the variation is exactly the commutator with $x$, which $d^*$ annihilates.
+
+At $a=0$ the image of $d$ is orthogonal to $X$, and its volume on rooted functions is $\sqrt\tau$ per colour by the matrix-tree theorem. This gives the constant in \eqref{e:J}. For general $a$, project $L_xf$ on the image of $d$. The projection kills constants, so the determinant ratio may be computed on $H$ in place of rooted functions and equals $\det(I+R)$ with
+\[
+ R=\Delta^{-1/2}d^*(L_x-d)\Delta^{-1/2}\quad\text{on }H\otimes\R^3 .
+\]
+By \eqref{e:lin}, $\|R\|\le C\|x\|_3\le C_K\alpha$. The rows of $\Delta^{-1/2}$ have bounded norm, since $|f(v)|\le C\|df\|_2$ on $H$, and $\Delta^{-1/2}d^*$ is a contraction. Hence $\|R\|_\HS^2\le C\sum_e|x_e|^2$. The trace of the part of $R$ linear in $x$ vanishes, because a commutator has zero trace in colour. The trace of the other part is $O(\sum_e|x_e|^2)$ by the same row bounds. Since $|\log\det(I+R)-\Tr R|\le C\|R\|_\HS^2$, the logarithm of the ratio is $O(\|x\|_2^2)$. The link densities $\operatorname{sinc}^2|x_e|$ contribute the same order.
+\end{proof}
+
+A gauge-invariant function $\psi$ supported on the image of the chart is represented by $\varphi(a)=\psi(e^{ga})J(a)^{1/2}$. This is an isometry onto the functions in $L^2(\cA_K,\dd a)$ that are invariant under simultaneous rotation $a\mapsto\Ad_ra$.
+
+\section{The temporal fibre and the Gaussian reference}\label{s:gauss}
+Between two endpoints $a,b\in\cA_K$ the kernel of $\T$ in this representation is
+\[
+ J(a)^{1/2}J(b)^{1/2}e^{-\beta(S(a)+S(b))/2}\int\prod_{e=uv}k_\beta\big(h_ue^{gb_e}h_v^{-1}e^{-ga_e}\big)\dd h ,
+\]
+where $h$ may run over all vertices, the root included, because everything is invariant under constant gauges.
+
+\begin{lem}\label{l:centre}
+If the $h_v$ lie in a sufficiently small ball, there are unique $r\in\su$ in a fixed small neighbourhood of that ball and $t\in H\otimes\R^3$ with $h_v=e^{gt_v}r$ and all $g|t_v|$ small. In these coordinates
+\[
+ \dd h=j_g^{V-1}V^{3/2}e^{R_2(t)}\dd t\dd r,\qquad |R_2(t)|\le Cg^2\|t\|_2^2 ,
+\]
+with $\dd r$ Haar probability.
+\end{lem}
+\begin{proof}
+The condition $\sum_vt_v=0$ says that $r$ is a critical point of $r\mapsto\sum_v\operatorname{dist}(h_v,r)^2$. This function is strictly convex on small balls. If all $h_v$ are within $\eta$ of $h_1$, its value at $h_1$ is at most $V\eta^2$, and on the sphere of radius $3\eta$ about $h_1$ it is at least $4V\eta^2$. This gives existence and uniqueness. For the density, trivialize the variation of $h_v$ on the right and divide by the differential of the exponential at $gt_v$. A variation of $t$ gives $g\,\delta t$, and a variation $\rho$ of $r$ gives $(I+O(g|t_v|))\rho$ with linear part proportional to a commutator with $t_v$. The determinant is block triangular with respect to $H$ and constants. The projection of the second column on constants is $\sqrt V(I+O(g^2\|t\|_2^2/V))$, because the linear part averages to zero. The densities $\operatorname{sinc}^2(g|t_v|)$ give the remaining error.
+\end{proof}
+
+Insert $h_v=e^{gt_v}r$. The word on a link becomes $e^{gt_u}e^{g\Ad_rb_e}e^{-gt_v}e^{-ga_e}$. Acting on invariant functions, replace $\Ad_rb$ by $b$ and integrate out $r$. With
+\[
+ \xi=b-a+dt,\qquad \|\xi\|_2^2=\|b-a\|_2^2+\|dt\|_2^2 ,
+\]
+the second relation being orthogonality of $X$ and the gradients, and with $c_\beta=j_g(2\pi)^{3/2}(1+O(g^2))$, the powers of $j_g$ cancel since $d_c+V-1=E$. The reference density on $(a,b,t)$ is
+\begin{equation}\label{e:ref}
+ \Gamma(a,b,t)=\frac{(\det{}'\Delta)^{3/2}}{(2\pi)^{3E/2}}\exp\Big(-\tfrac12\|\xi\|_2^2-\tfrac14\|\curl a\|_2^2-\tfrac14\|\curl b\|_2^2\Big).
+\end{equation}
+The integral over $t$ gives the kernel
+\[
+ K_{\mathrm G}(a,b)=(2\pi)^{-3d_c/2}\exp\Big(-\tfrac12\|b-a\|_2^2-\tfrac14\|\curl a\|_2^2-\tfrac14\|\curl b\|_2^2\Big)
+\]
+on $X\otimes\R^3$. Write $\G$ for its operator, $\Lam=\|\G\|$ and $A=\G/\Lam$.
+
+\paragraph{Gaussian spectrum.}
+This is the computation of \cite[Section~3]{vone}. The stiffnesses $\mu$ are the values $s_i^2+s_j^2+s_k^2$ with $r\ge2$ positive indices, each with spatial multiplicity $r-1$. For one scalar mode put
+\[
+ p=\sqrt{\mu+\mu^2/4},\qquad \omega=2\arsinh(\sqrt\mu/2).
+\]
+The top function is proportional to $e^{-px^2/2}$, the stationary variance is $1/(2p)$, and Hermite functions of degree $n$ have eigenvalue $e^{-n\omega}$ relative to the top. Hence $\Lam\ge e^{-C_1V}$. All frequencies are at least $\omega_*\ge c/m$. The lowest has spatial multiplicity three. The one-quantum states are colour triplets, so the lowest singlets above the top are the six quadratic invariants of the lowest modes, at energy $2\omega_*$. The next singlet energy exceeds $2\omega_*$ by at least $\min(\omega_*,\omega_{\mathrm{next}}-\omega_*)$, and $m$ times this separation has limit at least $\pi(\sqrt3-\sqrt2)$.
+
+\section{A common cutoff}\label{s:cut}
+Let
+\[
+ \Dir=\{(a,b,t):\ \|\curl a\|_2,\|\curl b\|_2\le K\sqrt V,\ \|\xi\|_2\le H_0\sqrt V\}.
+\]
+On $\Dir$ also $\|dt\|_2\le H_0\sqrt V$, so $g(|a_e|+|b_e|+|t_v|)\le C\alpha m^{-1/2}$ and all words are in the chart.
+
+\begin{lem}\label{l:cut}
+Choose $K$, then $A_0$, then $H_0$ large and then $\alpha_0$ small. For $\alpha\le\alpha_0$ and $m\ge m_0$, removing from the joint integrals of $\T$ and $\G$ everything outside $\Dir$ changes each operator by at most $C\Lam e^{-cV}$ in norm.
+\end{lem}
+\begin{proof}
+\emph{Endpoints.} Suppose $S(U)\le c_1K^2g^2V$. Then $(m+1)S\le Cc_1K^2\alpha^2$ is small, and Proposition~\ref{p:gauge} gives a representative $e^{ga}$ with $\|\curl a\|_2\le C_0\sqrt{c_1}K\sqrt V$. For $c_1\le C_0^{-2}$ it lies in $\cA_K$. Outside the chart, therefore, $e^{-\beta S/2}\le e^{-c_1K^2V/2}$. Convolution is a contraction, so the exterior endpoints cost at most this in norm. The same holds for the Gaussian operator with $e^{-K^2V/4}$. Take $K$ large compared with $C_1$ in $\Lam\ge e^{-C_1V}$.
+
+\emph{Fibre.} Let $a,b\in\cA_K$, $U_e=h_ue^{gb_e}h_v^{-1}e^{-ga_e}$ and $u_e=g^{-1}\log U_e$. Suppose $\|u\|_2\le A_0\sqrt V$. From $h_ue^{gb_e}-e^{ga_e}h_v=(U_e-1)e^{ga_e}h_v$,
+\[
+ h_u-h_v=(U_e-1)e^{ga_e}h_v+(e^{ga_e}-1)h_v-h_u(e^{gb_e}-1).
+\]
+Take the real scalar product with $h_u-h_v$ and sum over links. The first term gives at most $g\|u\|_2\|dh\|_2$. In the terms linear in $a$ and $b$ we may subtract the mean of $h$, since $d^*a=d^*b=0$. They cost at most $Cg(\|a\|_3+\|b\|_3)\|dh\|_2^2$. The scalar parts of the remainders carry a factor $O(g^2|a_e|^2)$ or $O(g^2|b_e|^2)$ times $\operatorname{Re}\langle h_u-h_v,h_v\rangle=-\tfrac12|h_u-h_v|^2$, or the analogue with $h_u$. The imaginary parts are cubic. For $\alpha$ small,
+\[
+ \|dh\|_2\le Cg\|u\|_2+Cg^3(\|a\|_6^3+\|b\|_6^3)\le C_{A_0,K}\,g\sqrt V ,
+\]
+using $g^2V\le C\alpha^2/m$. By \eqref{e:lin} the $h_v$ are within $C\alpha m^{-1/2}$ of their mean. Lemma~\ref{l:centre} applies and gives $\|dt\|_2+\|t\|_6\le C_{A_0,K}\sqrt V$. After the rotation of $b$, the second order term of the word formula gives
+\[
+ \|u-\xi\|_2\le Cg(\|a\|_4^2+\|b\|_4^2+\|t\|_4^2)\le C_{A_0,K}\,g\,m^{1/2}V\le C_{A_0,K}\,\alpha\sqrt V .
+\]
+For $H_0>A_0+1$ and $\alpha$ small this places the fibre in $\Dir$. Thus the discarded Wilson fibre has $\|u\|_2>A_0\sqrt V$, where $\beta\sum_ev(U_e)\ge cA_0^2V$. Split the temporal exponent into halves. The discarded kernel is pointwise at most $e^{-cA_0^2V/2}(c_{\beta/2}/c_\beta)^E$ times the kernel with temporal coefficient $\beta/2$, which is a contraction. The ratio of normalizers is bounded. The discarded Gaussian fibre costs $e^{-H_0^2V/4}2^{3E/2}$ by the same splitting. For $A_0$ and then $H_0$ large both are exponentially small relative to $\Lam$.
+\end{proof}
+
+We compare operators on the common space formed by the invariant part of $L^2(X\otimes\R^3)$ and an orthogonal summand for the physical functions supported outside the chart. $\T$ is zero on functions of $a\notin\cA_K$, and $\G$ is zero on the added summand. Put
+\[
+ D=\T/\Lam-A,\qquad B=1-A+\tfrac1m .
+\]
+Let $D_0$ be the part of $D$ with the joint integral restricted to $\Dir$. Then $\|D-D_0\|\le Ce^{-cV}$.
+
+\paragraph{Expansion on $\Dir$.}
+Let the ratio of the joint density of $\T$ to $\Gamma$ be $e^{gP+R}$. For a word $\prod_ie^{gA_i}$ of at most four factors, with $Z=\sum A_i$ and $Y=\sum_{i<j}A_i\times A_j$,
+\[
+ g^{-2}v\Big(\prod_ie^{gA_i}\Big)=\tfrac12|Z|^2+g\,Z\cdot Y+O\Big(g^2\sum_i|A_i|^4\Big).
+\]
+Thus $P$ is a cubic polynomial, a sum over faces and links of terms $Z\cdot(A\times A')$. Here $Z$ is a component of $\curl a$, $\curl b$ or $\xi$, and $A,A'$ are among the $a_e,b_e,t_v$. All incidences are bounded, and each monomial contains three different colours. By Lemmas~\ref{l:jac} and \ref{l:centre},
+\begin{equation}\label{e:R}
+ |R|\le Cg^2U,\qquad U=V+\sum_e(|a_e|^4+|b_e|^4)+\sum_v|t_v|^4 .
+\end{equation}
+
+\section{An entropy inequality for the Gaussian kernel}\label{s:entropy}
+Let $\Omega$ be the normalized positive top function of $\G$ and $\mu=\Omega^2\dd a$. The probability density
+\[
+ \nu=\Lam^{-1}\,\Omega(a)\,\Gamma(a,b,t)\,\Omega(b)
+\]
+is a centred Gaussian with both endpoint marginals equal to $\mu$. For a function $F$ let $\cK[F]$ be the operator with kernel $\int\Gamma F\dd t$. After conjugation by $\Omega$,
+\begin{equation}\label{e:conj}
+ \Lam^{-1}\inner{h\Omega}{\cK[F]\,k\Omega}=\E_\nu[h(a)k(b)F].
+\end{equation}
+For $s=(a,b,t)$ define the norm
+\[
+ N(s)^2=\|\xi\|_2^2+\tfrac12\big(\|\curl a\|_2^2+\|\curl b\|_2^2\big).
+\]
+
+\begin{prop}\label{p:entropy}
+Let $F$ be a bounded function on $\Dir$, and let $h,k\ge0$ have norm at most one in $L^2(\mu)$. Then
+\begin{equation}\label{e:sup}
+ \log\E_\nu\big[h(a)k(b)\one_\Dir e^F\big]\le\E_{Y\sim\nu}\sup_{s\in\Dir}\big\{F(s)-\tfrac12N(s-Y)^2\big\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $\Sigma$ be the covariance of $\nu$, let $L_1,L_2$ be the endpoint maps and $\Sigma_i=L_i\Sigma L_i^*$. We first claim that every probability $\pi$ with bounded density with respect to $\nu$ admits a coupling $S\sim\pi$, $Y\sim\nu$ with
+\begin{equation}\label{e:transport}
+ \tfrac12\E|S-Y|^2_{Q_0}\le\Ent(\pi|\nu)-\tfrac12\sum_{i=1,2}\Ent(\pi_i|\mu),\qquad
+ Q_0=\Sigma^{-1}-\tfrac12\sum_iL_i^*\Sigma_i^{-1}L_i .
+\end{equation}
+Whiten by $\Sigma^{1/2}$. F\"ollmer's representation \cite{lehec} gives a Brownian motion $\widetilde W$ and an adapted drift $v$ such that $W_1=\widetilde W_1+\int_0^1v_\sigma\dd\sigma$ has the whitened law $\pi$ and $\Ent(\pi|\nu)=\tfrac12\E\int|v_\sigma|^2\dd\sigma$. The matrices $R_i=\Sigma_i^{-1/2}L_i\Sigma^{1/2}$ have orthonormal rows, so $R_i\widetilde W$ is a Brownian motion for the same filtration. The entropy of the law of a Brownian motion with adapted drift at time one is at most half the energy of the drift \cite{lehec}. Hence $\Ent(\pi_i|\mu)\le\tfrac12\E\int|R_iv_\sigma|^2\dd\sigma$. Subtract the two halves. The matrix $I-\tfrac12\sum R_i^*R_i$ is nonnegative, being one minus the average of two projections. Jensen's inequality in time gives \eqref{e:transport} with $S=\Sigma^{1/2}W_1$ and $Y=\Sigma^{1/2}\widetilde W_1$.
+
+The exponent of $\nu$ is $-\tfrac12N^2+\log\Omega(a)+\log\Omega(b)$, and $\Omega^2$ is the density of each marginal, so $\log\Omega(a)=-\tfrac14\inner{a}{\Sigma_1^{-1}a}+\mathrm{const}$. Therefore $\Sigma^{-1}$ is the matrix of $N^2$ plus $\tfrac12\sum L_i^*\Sigma_i^{-1}L_i$, and $|s|_{Q_0}^2=N(s)^2$ exactly.
+
+Assume first that $h,k$ are bounded. If the integral $Z$ on the left of \eqref{e:sup} is zero there is nothing to prove. Otherwise let $\pi$ have density $Z^{-1}hk\one_\Dir e^F$ with respect to $\nu$. The Gibbs inequality gives $\E_\pi\log h^2\le\Ent(\pi_1|\mu)+\log\int h^2\dd\mu\le\Ent(\pi_1|\mu)$, and similarly for $k$. Hence
+\[
+ \log Z=\E_\pi[\log h+\log k+F]-\Ent(\pi|\nu)\le\E_\pi F-\Big(\Ent(\pi|\nu)-\tfrac12\sum_i\Ent(\pi_i|\mu)\Big).
+\]
+Now use \eqref{e:transport} and take the supremum over $S\in\Dir$. For general $h,k$ replace them by $\min(h,n)$ and $\min(k,n)$ and let $n\to\infty$ by monotone convergence. The right side does not depend on $h,k$.
+\end{proof}
+
+\section{The exponential on the cutoff set}\label{s:exp}
+\begin{lem}\label{l:P}
+For all $s,s'$,
+\begin{gather}
+ \|a\|_6+\|b\|_6+\|t\|_6\le CN(s),\qquad \|a\|_4+\|b\|_4+\|t\|_4\le Cm^{1/4}N(s),\label{e:N}\\
+ |P(s)|\le Cm^{1/2}N(s)^3,\qquad U(s)\le C\big(U(s')+m\,N(s-s')^4\big),\notag\\
+ \E_\nu P^2\le CV,\qquad \E_\nu\|\nabla P\|_{N^*}^2\le CV,\qquad \E_\nu U\le CV .\label{e:second}
+\end{gather}
+The first bound on $P$ holds for its symmetric trilinear form as well.
+\end{lem}
+\begin{proof}
+\eqref{e:N} is Lemma~\ref{l:lin} with $\|dt\|_2\le\|\xi\|_2$. The bound on $P$ is H\"older's inequality with exponents $2,4,4$, and the bound on $U$ follows from \eqref{e:N}. The precision of $\nu$ dominates $N^2$. Hence a linear functional bounded by $N$ has variance at most one, single components of $a,b,t$ have bounded variance, and the vector $(\curl a,\curl b,\xi)$ has covariance bounded in operator norm. Distinct colours are independent. Write $P$ as a finite sum over ordered triples of distinct colours of $\sum_iZ_iC_i$, where $Z_i$ has the first colour and $C_i$ is a bounded sum of products of components of the other two. Conditioning on these, $\E|\sum_iZ_iC_i|^2\le C\sum_i\E C_i^2\le CV$. The same conditioning with the Gaussian of precision $N^2$ bounds the Hilbert--Schmidt norm of the trilinear tensor in the metric $N$ by $C\sqrt V$. The derivative of $P$ in one colour is this tensor contracted with the other two, whose covariance under $\nu$ is at most the identity in this metric. This gives the second bound in \eqref{e:second}. The third follows from the variances.
+\end{proof}
+
+\begin{prop}\label{p:exp}
+Let $Q=g|P|+Cg^2U$ with $C$ as in \eqref{e:R}. If $\alpha_0$ is small, then for $\alpha\le\alpha_0$
+\begin{equation}\label{e:exp}
+ \|\cK[\one_\Dir e^{2Q}]\|\le C\Lam,\qquad \|D_0\|\le C\alpha .
+\end{equation}
+\end{prop}
+\begin{proof}
+By positivity it suffices to use nonnegative test functions, so Proposition~\ref{p:entropy} applies with $F=2Q$. The law of $N(Y)^2$ is dominated by a chi-square law with $O(V)$ degrees of freedom. Outside $\{N(Y)\le C_2\sqrt V\}$, an event of probability at most $e^{-cV}$, use $Q\le C(\alpha m^3+\alpha^2m^3)$ on $\Dir$. The contribution is bounded.
+
+Inside the event let $l=N(s-Y)$. Since $s\in\Dir$, $l\le C\sqrt V$. Expanding around $Y$,
+\[
+ |P(s)|\le|P(Y)|+\|\nabla P(Y)\|_{N^*}l+Cm^{1/2}(N(Y)+l)l^2,\qquad U(s)\le C(U(Y)+ml^4).
+\]
+Here $g\,m^{1/2}\sqrt V\,l^2\le C\alpha l^2$ and $g^2ml^4\le C\alpha^2l^2$. For $\alpha_0$ small both are absorbed by $l^2/4$. Young's inequality for the gradient term bounds the supremum by
+\[
+ 2g|P(Y)|+Cg^2U(Y)+Cg^2\|\nabla P(Y)\|_{N^*}^2 .
+\]
+By \eqref{e:second} its expectation is at most $C(g\sqrt V+g^2V)\le C$. This proves the first bound.
+
+For the second, on $\Dir$ we have $|e^{gP+R}-1|\le Qe^Q$. Let $\alpha\le\alpha_0/2$ and let $\widehat Q$ be $Q$ at the value $\hat g=\alpha_0m^{-2}$. Then $Q\le(g/\hat g)\widehat Q$, and $Qe^Q\le(\alpha/\alpha_0)\widehat Qe^{\widehat Q/2}\le C(\alpha/\alpha_0)e^{2\widehat Q}$. Neither $\Dir$ nor $\Gamma$ depends on $g$, so the first bound at $\hat g$ gives the claim. Rename $\alpha_0$.
+\end{proof}
+
+\section{Low energies}\label{s:low}
+After conjugation by $\Omega$, $A$ acts on $L^2(\mu)$ diagonally on Hermite polynomials. For $1/m\le L\le1$ let $\Pi_L$ project on energies $-\log A\le L$. Such polynomials have degree at most $CmL$, because frequencies are at least $c/m$, and involve only modes with $\omega\le L$. Let $\cN$ be the total degree operator. We use hypercontractivity in the form $\|f\|_r\le(r-1)^{j/2}\|f\|_2$ for polynomials of degree at most $j$, and its consequence
+\begin{equation}\label{e:hyper}
+ \|f\,q\|_2\le e\,\|f\|_2\,\|q\|_{2(j+2)} ,
+\end{equation}
+obtained from H\"older's inequality with exponents $2+2/(j+1)$ and $2(j+2)$.
+
+\begin{lem}\label{l:mom}
+For $2\le p\le C_3m$, with $C$ depending on $C_3$, $\ \|P\|_{L^p(\nu)}\le Cm^{3/2}\sqrt p\ $ and $\ \|U\|_{L^p(\nu)}\le Cm^3$.
+\end{lem}
+\begin{proof}
+Let $M=\|a\|_4+\|b\|_4+\|t\|_4$. Its mean is at most $Cm^{3/4}$, and by \eqref{e:N} it is Lipschitz with constant $Cm^{1/4}$ in whitened variables. Gaussian concentration gives $\|M\|_p\le C(m^{3/4}+\sqrt p\,m^{1/4})\le Cm^{3/4}$ for $p\le Cm$. This gives the bound for $U$. Conditionally on two colours, $P$ is a sum of a fixed number of Gaussian variables with standard deviation at most $CM^2$. Hence $\|P\|_p\le C\sqrt p\,\|M^2\|_p$.
+\end{proof}
+
+\begin{lem}\label{l:rem}
+For $1/m\le L\le1$, $\ \big\|(D_0-g\Lam^{-1}\cK[P])\,\Pi_L\big\|\le C\alpha^2L+Ce^{-cV}$. The same holds with $\Pi_L$ on the left.
+\end{lem}
+\begin{proof}
+On $\Dir$, $|e^{gP+R}-1-gP|\le Cq\,e^Q$ with $q=g^2U+Q^2$. Let $f=\Pi_Lf$ and $h$ have norm one. By Cauchy--Schwarz under $\nu$ and \eqref{e:exp},
+\[
+ \E_\nu\big[|hf|\,q\,e^Q\one_\Dir\big]\le\big(\E_\nu|hf|q^2\big)^{1/2}\big(\E_\nu|hf|e^{2Q}\one_\Dir\big)^{1/2}\le C\|f\,q^2\|_2^{1/2}.
+\]
+By \eqref{e:hyper} this is at most $C\|q\|_p$ with $p\le C(mL+1)\le C'mL$. Lemma~\ref{l:mom} gives $\|q\|_p\le C(g^2m^3+g^2m^3p)\le C\alpha^2L$. The contribution of $g^2U$ to $Q$ is smaller.
+
+It remains to extend the linear term from $\Dir$ to the whole space. For $K$ and $H_0$ large, $\nu(\Dir^c)\le e^{-cV}$. The error is at most $g\|f\|_4\|P\|_8\,\nu(\Dir^c)^{1/8}$, with $\|f\|_4\le e^{Cm}$, and is exponentially small. The left version follows since $\T$ and $\G$ are symmetric.
+\end{proof}
+
+\begin{lem}\label{l:cubic}
+Let $f=\Pi_Lf$ with $1/m\le L\le1$. If also $h=\Pi_Lh$, then
+\begin{equation}\label{e:cubiclow}
+ \big|\E_\nu[h(a)f(b)P]\big|\le Cm^{3/2}L\,\|h\|_2\,\|(1+\cN)^{1/2}f\|_2 .
+\end{equation}
+For $L=1$ and every $h\in L^2(\mu)$ the bound holds with $L$ replaced by $1$.
+\end{lem}
+\begin{proof}
+The functions $h$ and $f$ depend only on modes with $\omega\le L$. Under $\nu$ the fibre variable $t$ is independent of the endpoints and the other modes are independent of these. All are centred. Each monomial of $P$ contains one factor of each of three independent colours, so conditioning on the low modes replaces each factor by its low part and $t$ by zero. Thus $P$ may be replaced by $P_L=P(a_{\le L},b_{\le L},0)$.
+
+A unit vector of the sine and cosine blocks has supremum at most $Cm^{-3/2}$, block multiplicities are bounded, and the variance of a mode with index $k$ is at most $Cm/|k|$. Modes with $\omega\le L$ have $|k|\le CmL$. The variance of a component of $a_{\le L}$ is therefore at most
+\[
+ Cm^{-3}\sum_{1\le|k|\le CmL}\frac m{|k|}\le CL^2 .
+\]
+Let $M_L=\|a_{\le L}\|_4+\|b_{\le L}\|_4$. Its mean is at most $Cm^{3/4}L$ and its Lipschitz constant at most $Cm^{1/4}$. For $p\le C(mL+1)$ concentration gives $\|M_L\|_p\le C(m^{3/4}L+m^{1/4}\sqrt{mL})\le Cm^{3/4}\sqrt L$.
+
+Write $P_L$ as a fixed number of terms $W\cdot Z$. Here $Z$ is the standard Gaussian vector of one colour in the joint law, and $W$ depends only on the other two colours. Since $(\curl a,\curl b,\xi)$ has bounded covariance, also after projection on modes, $|W|\le CM_L^2$. Let $k$ be a polynomial of degree at most $j\le CmL$, possibly with values in a Euclidean space. Applying \eqref{e:hyper} to each component and summing squares, $\||W|k\|_2\le\kappa\|k\|_2$ with $\kappa=Cm^{3/2}L$. Gaussian integration by parts in $Z$ gives
+\[
+ \E\big[(W\cdot Z)^2f^2\big]=\E\big[|W|^2f^2\big]+2\,\E\big[(W\cdot Z)f\;W\cdot\nabla_Zf\big].
+\]
+With $x=\|(W\cdot Z)f\|_2$ this reads $x^2\le\kappa^2\|f\|_2^2+2x\,\kappa\,\|\nabla_Zf\|_2$, and $\|\nabla_Zf\|_2^2\le\inner f{\cN f}$. Solving for $x$ and using Cauchy--Schwarz with $h$ gives \eqref{e:cubiclow}. If $h$ is arbitrary, do not project. The same argument with $M$ from Lemma~\ref{l:mom} in place of $M_L$ and $p\le Cm$ gives the last claim.
+\end{proof}
+
+\section{Comparison relative to the energy}\label{s:rel}
+\begin{prop}\label{p:rel}
+For $\alpha\le\alpha_0$ and $m\ge m_0$, $\ \|B^{-1/2}DB^{-1/2}\|\le C\alpha+Cm\,e^{-cV}$.
+\end{prop}
+\begin{proof}
+Since $B\ge1/m$, the part $D-D_0$ costs $Cme^{-cV}$. For $D_0$ decompose into the energies above $1$, where $B\asymp1$, and the rings with energy in $(L/2,L]$ for $L=1,\tfrac12,\tfrac14,\ldots$. The last ring has $1/m\le L<2/m$ and contains all energies at most $L$. On a ring $B\asymp L$. We also use $1+\cN\le CmB$ on energies at most one.
+
+\emph{High to high.} The bound is $C\alpha$ by \eqref{e:exp}.
+
+\emph{Remainder.} By Lemma~\ref{l:rem} the block between rings $L,L'$ of $D_0-g\Lam^{-1}\cK[P]$, after the two factors $B^{-1/2}$, is at most $C\alpha^2\sqrt{\min(L,L')/\max(L,L')}$ plus $Cme^{-cV}$. The block between high energies and the ring $L$ is at most $C\alpha^2\sqrt L$ plus the same tail. Schur's test sums the geometric series. The number of rings is $O(\log m)$ and only changes the constant in the exponential.
+
+\emph{Linear term, high to low.} Treat all low energies together. By the last claim of Lemma~\ref{l:cubic} the block costs at most
+\[
+ Cg\,m^{3/2}\,\|(1+\cN)^{1/2}B^{-1/2}\Pi_1\|\le Cg\,m^{3/2}m^{1/2}=C\alpha .
+\]
+
+\emph{Linear term, low to low.} Group the pairs of rings by the larger energy $L$, taking one triangle with the diagonal and the transposed strict triangle. For one $L$ the other side is any function of energy at most $L$. By \eqref{e:cubiclow}, applied with the number operator on that side, the cost is at most
+\[
+ g\cdot CL^{-1/2}\cdot m^{3/2}L\cdot m^{1/2}=C\alpha\sqrt L ,
+\]
+which is summable over the rings.
+\end{proof}
+
+\section{Spectrum, band and observable}\label{s:spec}
+\begin{proof}[Proof of Theorem~\ref{t:B}]
+All operators are restricted to the physical sector. Let $a_0=1$ and $a_1=e^{-2\omega_*}$ be the first two distinct eigenvalues of $A$, with multiplicities one and six. Fix $0<\eta<\pi(\sqrt3-\sqrt2)/2$. Let $z$ lie on a circle of radius $\eta/m$ about $a_0$ or $a_1$. Consider also real $z$ outside these two discs that are at least $a_1-\eta/m$. In all cases
+\[
+ \|B^{1/2}(z-A)^{-1}B^{1/2}\|=\sup_{a\in\operatorname{spec}A}\frac{1-a+1/m}{|z-a|}\le C_\eta .
+\]
+Factor
+\[
+ z-A-D=B^{1/2}\big[B^{-1/2}(z-A)B^{-1/2}-B^{-1/2}DB^{-1/2}\big]B^{1/2} .
+\]
+By Proposition~\ref{p:rel} the bracket is invertible for $\alpha$ small and $m$ large, and
+\begin{equation}\label{e:res}
+ \|(z-A-D)^{-1}-(z-A)^{-1}\|\le C_\eta\,m\,(\alpha+me^{-cV}).
+\end{equation}
+The same holds for $A+\theta D$ with $0\le\theta\le1$. Hence $\T/\Lam$ has exactly one eigenvalue in the first disc, six in the second, counted with multiplicity, and no other spectrum above $a_1-\eta/m$. With $\eta$ fixed this gives $\log(\lambda_0/\lambda_1)\ge c/m$ for $\alpha\le\alpha_1$, that is for $\beta\ge C_*m^4$.
+
+For the rate let $P_*$ be the spectral projection of $A$ for $a_*\in\{a_0,a_1\}$ and $Q_*=1-P_*$. The range of $P_*$ consists of even polynomials of degree at most two and energy at most $C/m$. The cubic $P$ is odd, so its matrix elements between them vanish. Lemma~\ref{l:rem} with $L=C/m$ gives $\|P_*DP_*\|\le C(\alpha^2/m+e^{-cV})$. By Proposition~\ref{p:rel} and $\|B^{1/2}P_*\|\le Cm^{-1/2}$,
+\[
+ \|B^{-1/2}DP_*\|\le Cm^{-1/2}(\alpha+me^{-cV}).
+\]
+For $|z-a_*|\le\eta/m$ the compressed resolvent satisfies $\|B^{1/2}Q_*[Q_*(z-A-D)Q_*]^{-1}Q_*B^{1/2}\|\le C_\eta$ by the same Neumann series. The Schur complement of $z-A-D$ on the range of $P_*$ is
+\[
+ z-a_*-P_*DP_*-P_*DQ_*[Q_*(z-A-D)Q_*]^{-1}Q_*DP_* .
+\]
+It differs from $z-a_*$ by at most $C(\alpha^2/m+e^{-c'V})$. Every eigenvalue of $\T/\Lam$ in the disc is therefore within this distance of $a_*$. Both $a_0$ and $a_1$ are bounded away from zero and $\alpha^2/m=m^3/\beta$. Taking logarithms proves \eqref{e:rate}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:B}]
+Integrate \eqref{e:res} over the circles, whose length is $O(1/m)$. The spectral projections of $\T/\Lam$ and $A$ for the top and for the band differ by $C_\eta(\alpha+me^{-cV})\to0$. Take $\eta$ in the proof of Theorem~\ref{t:B} with $\eta_0<\eta<\pi(\sqrt3-\sqrt2)/2$. By that proof $m$ times the energies of the band tends to $c_*$, because $2m\omega_*\to c_*$, and every other excited energy, times $m$, is at least $c_*+\eta-o(1)$. The interval in the statement therefore selects exactly the band for large $m$. Hence $\operatorname{rank}P_m=6$. Choose the top vectors with nonnegative scalar product. They converge to each other in norm.
+
+Fix a real unit vector in the lowest spatial eigenspace of $\curl^*\curl$ on $X$. Let $Y$ be the colour triplet of the corresponding coordinate of $a$, multiplied by $\sqrt{2p_*}$, where $p_*$ is $p$ at the lowest stiffness. On the chart let $f_m=e^{-|Y|^2/2}$, and set $f_m=0$ outside it. By Lemma~\ref{l:unique} $a$ is determined up to a constant rotation, so $|Y|$ and $f_m$ are gauge invariant. The change outside $\cA_K$ has exponentially small mass under $\mu$. Under $\mu$ the vector $Y$ is standard normal in $\R^3$. By independence and centring the only component of $f_m$ in the band is along $(|Y|^2-3)/\sqrt6$, with coefficient
+\[
+ \frac{\E[(|Y|^2-3)e^{-|Y|^2/2}]}{\sqrt6}=-\frac3{2^{5/2}\sqrt6},
+\]
+whose square is $3/64$. Multiplication by $f_m$ has norm at most one, so convergence of the top vectors and projections transfers the limit to $\T$.
+\end{proof}
+
+\section*{Scope and limits}
+The gap in Theorem~\ref{t:B} closes like $2\sqrt2\,\pi/m$ and comes from the finite size of the box. In units where the cube has fixed side the coupling tends to zero very rapidly, and no interacting continuum theory is constructed. The proof uses the open boundary in Section~\ref{s:gauge}, where the cube is contractible and the eight subcubes share a common centre. It gives no global chart on a torus. We make no claim that the exponent four is optimal.
+
+\paragraph{Comparison with earlier work.}
+The leading fixed-cube formula is due to \cite{four}. Among the notes we found, \cite{hennessy} is the first with a joint limit on growing open cubes, and it already isolates the six lowest singlet levels there. The note \cite{yeung} has, for the same transfer and normalization, a relative operator error $O(m^4/\sqrt\beta)$ for $\beta\ge Cm^8$. It draws the gap asymptotics under $\beta/m^{10}\to\infty$. This is the window of version 1, with the same order of error. It was public before version 1 (see below). Version 1 cited only \cite{openbox} and gave it priority for the joint limit. That attribution is corrected here. What version 1 adds to these notes is the Lean verification and the bounded observable with limit $3/64$. At fixed cube size the six-dimensional band and explicit observables for it are given in \cite{sixscores}. A comparison of kernels on a common cutoff was carried out for open tubes in \cite{tube}.
+
+The notes \cite{hennessy,yeung} are not cited in version 1. They came up in a literature check made for this version on 26 December 2026. The author did not know them when version 1 was released, and they do not appear in the working files kept from its preparation. We cannot establish what public material the AI systems had access to. We read the statements of these notes and did not verify their proofs. GitHub's activity log records the push of \cite{hennessy} to the main branch on 3 December 2026 at 17:43 UTC and that of \cite{yeung} on 18 December 2026 at 05:10 UTC. Version 1 was released on 25 December 2026 at 16:02 UTC, after both. For \cite{openbox} we have only the commit date, 17 December 2026, so we do not order it relative to \cite{yeung}. The same check covered GitHub code, issues and pull requests, and the web. It found no window between $m^4$ and $m^{10}$, and none at or below $m^4$, for this transfer. Such a search cannot exclude one.
+
+The remainder $e^{-cV}$ in Theorem~\ref{t:B} does not vanish at fixed $m$. The bounds of \cite{yeung,openbox} can therefore be the smaller ones, but only when $\beta$ is exponentially large in $V$.
+
+\paragraph{What Lean covers.}
+Theorem~\ref{t:A}, the operator bound of \cite{vone} for $\beta\ge m^{10}$, and the corollary of \cite{vone} are verified in Lean~4 with Mathlib, using only the standard axioms. The code is public with version 1. None of it covers Theorem~\ref{t:B}, Corollary~\ref{c:B} or any statement in Sections~\ref{s:linear}--\ref{s:spec} of this version. The transverse chart, the entropy inequality and the relative comparison have no formal counterpart.
+
+\paragraph{Numerical checks.}
+For $m=2,3,4,6$ a script compared the exact Wilson density, with all Jacobians, with the Gaussian and cubic terms used here. The remainder divided by $g^2U$ was stable for $g=0.04,0.02,0.01$. The ratios in \eqref{e:lin} stayed bounded, and the standard deviation of $P$ divided by $\sqrt V$ was between $0.63$ and $0.74$. The inequality behind \eqref{e:sup} was tested on 60 random one-mode cases, with no violation beyond statistical error. These tests check formulas and normalizations on very small cubes. They say nothing about uniformity in $m$. The scripts are \refcode{checks/check_transverse.py} and \refcode{checks/check_transport.py} in the repository of \cite{vone}.
+
+\section*{Use of generative AI and author contribution}
+The author is an undergraduate student in physics and not a specialist in this field. The author managed the work of generative AI systems, Astra 6.3 and Claude Opus 5.6, directing them where possible. The proofs, the scripts and the text of this version were produced with AI. The argument for the window $m^4$ was produced by Astra 6.3. Claude Opus 5.6 checked it step by step, found no error, and wrote this text. A separate session of the same model re-read it once, found no error in the proof of Theorem~\ref{t:B}, corrected two passages and the comparison with earlier work, and made the literature check. Both readings come from one AI model and are not an independent expert verification. The author's checks were the same cross-checks as for version 1, comparing the output of the AI systems with one another. No expert has reviewed the manuscript, and it has not undergone peer review. The AI systems are not authors. The author takes responsibility for the content.
+
+\section*{Conflicts of interest and funding}
+The author declares no conflicts of interest. This work received no external funding.
+
+\begin{thebibliography}{9}\small
+\bibitem{luscher} M. Lüscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories},
+\emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
+\bibitem{four} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood, T. Romanov, I. J. Sessford and S. Singha Roy,
+\href{https://www.preprints.org/frontend/manuscript/45164ff2d060ed374e9d7894f6574814/download_pub\#page=196}{Preprints 202611.1282, v2, Appendix N, Theorem A10} (2026), PDF p.~196 (printed p.~195). See also
+\href{https://www.preprints.org/frontend/manuscript/5d32494805c6a439438e12fb9593307a/download_pub\#page=271}{v3, Theorem N.2}, PDF p.~271 (printed p.~270), and
+\href{https://www.preprints.org/frontend/manuscript/5c467272db9204bb3620400f925378c7/download_pub\#page=357}{v4}, \emph{Proof of the Yang--Mills Mass Gap from a Finite-Volume Bound}, 8 December 2026, Theorem A9, PDF p.~357 (printed p.~356),
+\href{https://doi.org/10.20944/preprints202611.1282.v4}{doi:10.20944/preprints202611.1282.v4}. A version 5, \emph{Proof of the Yang--Mills Mass Gap from Finite Tori}, was posted on 23 December 2026 (\href{https://doi.org/10.20944/preprints202611.1282.v5}{doi:10.20944/preprints202611.1282.v5}). Its Theorem A9, PDF p.~364 (printed p.~363), has the same statement.
+\bibitem{tube} whitelok,
+\href{https://rstation.ai/problems/yang_mills/papers/9}{How the gauge-invariant decay rate changes with the width of an open $\su$ Wilson tube},
+rStation research note, 4 December 2026.
+\bibitem{openbox} nihilist-narwhal/yang-mills,
+\href{https://github.com/nihilist-narwhal/yang-mills/blob/59c70c78b23b2ff78afe2571e5dcda1a986dd7ff/open-box.md}{Near contraction for the full transfer on an open spatial box}, \refcode{open-box.md}, revision \refcode{59c70c7}, 17 December 2026. Consulted on 22 December 2026. The repository was no longer publicly accessible on 23 December 2026.
+\bibitem{yeung} E. Yeung, ernestyalumni/mathphysics,
+\href{https://github.com/ernestyalumni/mathphysics/blob/17a2eada2365b14f4598f4b7d41272e01fe22413/docs/plans/yang-mills-mass-gap/notes/YM-R428c-opencube-gaussian.md}{YM-R428c L5a. A relative Gaussian transfer estimate on growing open boxes}, revision \refcode{17a2ead}, committed 16 December 2026, pushed to GitHub on 18 December 2026. Consulted on 26 December 2026.
+\bibitem{hennessy} JeremyHennessy/Quantum-index,
+\href{https://github.com/JeremyHennessy/Quantum-index/blob/4a31aabd403f1039865e8319c9c95ec969cf4dc5/yang-mills/archive/continuation/2026-12-01-joint-open-3d-compact-width.md}{The actual compact Wilson transfer on a jointly growing open three-dimensional cube}, dated 1 December 2026, revision \refcode{4a31aab}, committed and pushed to GitHub on 3 December 2026. Consulted on 26 December 2026.
+\bibitem{sixscores} nihilist-narwhal/yang-mills,
+\href{https://github.com/nihilist-narwhal/yang-mills/blob/d968cf19d822f94b5f8b382d8cee5ca5777e5115/E23-cube.md}{E23. Which detectors survive when the spatial box grows?}, \refcode{E23-cube.md}, revision \refcode{d968cf1}, 17 December 2026. Consulted on 22 December 2026. The repository was no longer publicly accessible on 23 December 2026.
+\bibitem{vone} A. L. Ciampolillo,
+\href{https://doi.org/10.5281/zenodo.25634926}{The weak-coupling Wilson transfer on growing open $\su$ cubes: an improved sufficient window for the joint limit}, version 1.0.0, 25 December 2026, doi:10.5281/zenodo.25634926. Lean code: \url{https://github.com/Champoleello/wilson-open-cube-lean}.
+\bibitem{lehec} J. Lehec, \href{https://doi.org/10.1214/11-AIHP464}{Representation formula for the entropy and functional inequalities}, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{49} (2013), 885--899.
+\bibitem{cw} R. R. Coifman and G. Weiss, \emph{Analyse harmonique non-commutative sur certains espaces homog\`enes}, Lecture Notes in Mathematics 242, Springer, 1971.
+\end{thebibliography}
+\end{document}
+

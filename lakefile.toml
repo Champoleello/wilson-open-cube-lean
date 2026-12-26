@@ -1,5 +1,5 @@
 name = "p4-uniform"
-version = "1.0.0"
+version = "2.1.0"
 defaultTargets = ["P4Uniform"]
 
 [[require]]

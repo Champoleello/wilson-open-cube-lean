@@ -19,7 +19,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{blue}Wilson transfer on growing open cubes}
 \fancyhead[R]{\footnotesize\sffamily\color{faint}A.\,L. Ciampolillo}
-\fancyfoot[L]{\footnotesize\sffamily\color{faint}Version 2.0.0, preprint, not peer reviewed \enspace / \enspace December 2026 \enspace / \enspace CC BY 4.0}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}Version 2.1.0, preprint, not peer reviewed \enspace / \enspace December 2026 \enspace / \enspace CC BY 4.0}
 \fancyfoot[R]{\sffamily\small\color{blue}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
@@ -49,7 +49,7 @@
 \noindent{\small\sffamily\bfseries\color{blue}#1}\par
 \vspace{2mm}\noindent{\fontsize{21.5}{25.5}\selectfont\bfseries\color{ink}#2\par}
 \vspace{2mm}\noindent{\large Andrea Lelio Ciampolillo}\hfill
-{\small\color{faint}Version 2.0.0, December 2026}\par\vspace{1mm}
+{\small\color{faint}Version 2.1.0, December 2026}\par\vspace{1mm}
 \noindent{\small Undergraduate student in Physics, University of Turin, Italy\par
 \noindent Correspondence: \href{mailto:andrea.ciampolillo@edu.unito.it}{andrea.ciampolillo@edu.unito.it}\par}\vspace{3mm}
 {\color{blue}\hrule height .65pt}\vspace{3mm}
@@ -75,7 +75,7 @@
 \newcommand{\av}{\mathrm{av}}
 \articletop{MATHEMATICAL PHYSICS \enspace / \enspace LATTICE GAUGE THEORY}
 {The weak-coupling Wilson transfer\\on growing open $\su$ cubes\\[1mm]{\fontsize{12.5}{15}\selectfont Version 2: comparison in transverse gauge for $\beta\gg m^4$}}
-{We consider the isotropic Wilson transfer on a spatial cube of side $m$ with open boundary and impose Gauss invariance at every vertex. Version 1 of this paper showed that the first physical excitation energy is $4\arsinh(\sqrt2\sin(\pi/(2(m+1))))+o(m^{-1})$ when $m\to\infty$ and $\beta/m^{10}\to\infty$. That statement has been verified in Lean, and an earlier public note had already derived the same gap in the same window. Here we give a written proof of the same asymptotics in the larger window $\beta/m^4\to\infty$, with error $O(m^3/\beta)$ up to an exponentially small term. For $\beta\ge C_*m^4$ with a large fixed $C_*$ the gap is at least $c/m$. The first singlet band keeps rank six, and a bounded gauge-invariant function has limiting squared projection $3/64$ on it. The new argument uses a transverse gauge on the whole cube, an entropy inequality for the Gaussian kernel and a comparison relative to the excitation energy. \textbf{The extension to $m^4$ is not verified in Lean and no expert has reviewed it.} The gap closes like $1/m$ and is a finite-size effect. The result concerns an ultraweak joint limit with free boundary. It gives nothing on periodic boxes, at logarithmic tuning, or for a physical mass gap. The proofs were produced with generative AI under the author's direction.}
+{We consider the isotropic Wilson transfer on a spatial cube of side $m$ with open boundary and impose Gauss invariance at every vertex. Version 1 of this paper showed that the first physical excitation energy is $4\arsinh(\sqrt2\sin(\pi/(2(m+1))))+o(m^{-1})$ when $m\to\infty$ and $\beta/m^{10}\to\infty$. That statement has been verified in Lean, and an earlier public note had already derived the same gap in the same window. Here we give a written proof of the same asymptotics in the larger window $\beta/m^4\to\infty$, with error $O(m^3/\beta)$ up to an exponentially small term. For $\beta\ge C_*m^4$ with a large fixed $C_*$ the gap is at least $c/m$. The first singlet band keeps rank six, and a bounded gauge-invariant function has limiting squared projection $3/64$ on it. The new argument uses a transverse gauge on the whole cube, an entropy inequality for the Gaussian kernel and a comparison relative to the excitation energy. The statements for the window $m^4$ are now also verified in Lean, by a proof that differs from the written one. \textbf{The written argument is not itself verified and no expert has reviewed it.} The gap closes like $1/m$ and is a finite-size effect. The result concerns an ultraweak joint limit with free boundary. It gives nothing on periodic boxes, at logarithmic tuning, or for a physical mass gap. The proofs were produced with generative AI under the author's direction.}
 
 \section{Results and their status}\label{s:results}
 For each fixed open cube, Bhattacharjee et al.\ \cite{four} compute the limiting singlet gap as the Wilson coefficient tends to infinity. The question here is how fast the coefficient must grow along a sequence of growing cubes. Several public notes had treated this question before version 1 of this paper \cite{vone}. The earliest we know is \cite{kirtus}, for every compact connected group with simple nonabelian Lie algebra. In the isotropic $\su$ case its condition reads $\beta/m^{38}\to\infty$, and it includes the six lowest singlet levels. The note \cite{hennessy} has them for $m\le\beta^\eta$ with a fixed $\eta<1/44$. The note \cite{yeung} derives the same gap with error $O(m^4/\sqrt\beta)$ for $\beta\ge Cm^8$, hence under $\beta/m^{10}\to\infty$. The note \cite{openbox} requires $\beta/(m^{16}\log^3\beta)\to\infty$. Version 1 has the window $\beta/m^{10}\to\infty$, so its window and the order of its error were already in \cite{yeung}. The joint limit, its leading gap and the window $\beta\gg m^{10}$ are therefore not new. What is proposed here is the larger sufficient window $\beta\gg m^4$.
@@ -97,7 +97,7 @@ Each elementary spatial square occurs once and Haar measures have total mass one
 If $m\to\infty$ and $\beta/m^{10}\to\infty$, then $\log(\lambda_0/\lambda_1)=2\omega_*+o(m^{-1})$.
 \end{thm}
 
-\begin{thm}[New, on paper only]\label{t:B}
+\begin{thm}[Version 2, verified in Lean]\label{t:B}
 There are constants $c,C,C_*>0$ and $m_0$ such that, for $m\ge m_0$ and $\beta\ge C_*m^4$,
 \begin{equation}\label{e:rate}
  \big|\log(\lambda_0/\lambda_1)-2\omega_*\big|\le C\Big(\frac{m^3}{\beta}+e^{-cV}\Big),
@@ -106,7 +106,7 @@ There are constants $c,C,C_*>0$ and $m_0$ such that, for $m\ge m_0$ and $\beta\g
 In particular $\log(\lambda_0/\lambda_1)=2\omega_*+o(m^{-1})$ whenever $m\to\infty$ and $\beta/m^4\to\infty$.
 \end{thm}
 
-\begin{cor}[New, on paper only]\label{c:B}
+\begin{cor}[Version 2, verified in Lean]\label{c:B}
 Let $c_*=2\sqrt2\,\pi$ and $0<\eta_0<\pi(\sqrt3-\sqrt2)/2$. Let $P_m$ be the spectral projection of $\T/\lambda_0$ on the physical space for the interval $[e^{-(c_*+\eta_0)/m},e^{-(c_*-\eta_0)/m}]$. If $m\to\infty$ and $\beta/m^4\to\infty$, then $\operatorname{rank}P_m=6$ for all large $m$, and there is a gauge-invariant function $0\le f_m\le1$ with
 \[
  \lim_{m\to\infty}\big\|P_m(f_m-\langle f_m\rangle_{\mathrm W})\Omega_{\mathrm W}\big\|^2=\frac3{64},\qquad
@@ -114,7 +114,7 @@ Let $c_*=2\sqrt2\,\pi$ and $0<\eta_0<\pi(\sqrt3-\sqrt2)/2$. Let $P_m$ be the spe
 \]
 \end{cor}
 
-\noindent The constants are not explicit and $m_0$ may be very large. The function $f_m$ is built from the transverse coordinate of Section~\ref{s:chart}. It is not the function of \cite{vone}, which is built from rooted chords, although the limit is the same.
+\noindent The constants are not explicit and $m_0$ may be very large. The function $f_m$ is built from the transverse coordinate of Section~\ref{s:chart}. It is not the function of \cite{vone}, which is built from rooted chords, although the limit is the same. The function depends on $\beta$ as well as on $m$. We write $f_m$ along a chosen sequence $\beta=\beta(m)$.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright}p{0.36\linewidth}>{\raggedright}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
@@ -123,12 +123,14 @@ Statement & Window & Status\\
 \midrule
 Operator bound and gap, Theorem~1 of \cite{vone} & $\beta\ge m^{10}$ and $\beta/m^{10}\to\infty$ & Lean 4, standard axioms\\
 Rank six and $3/64$, corollary of \cite{vone} & $\beta/m^{10}\to\infty$ & Lean 4, standard axioms\\
-Theorem~\ref{t:B}, Corollary~\ref{c:B} & $\beta\ge C_*m^4$ and $\beta/m^4\to\infty$ & On paper only. The source argument was checked once and this text was re-read once, both times by the same AI model. No Lean, no expert\\
+Theorem~\ref{t:B}, Corollary~\ref{c:B} & $\beta\ge C_*m^4$ and $\beta/m^4\to\infty$ & Lean 4, standard axioms, by a different proof. The written proof below was checked once and re-read once, both times by the same AI model. No expert\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent The proof of Theorem~\ref{t:A} is in \cite{vone} and is not repeated. Nothing below uses it, apart from the elementary Gaussian spectrum recalled in Section~\ref{s:gauss}.
+\noindent Version 2.1.0 adds the Lean verification of Theorem~\ref{t:B} and Corollary~\ref{c:B}. The statements and the written proofs are those of version 2.0.0 \cite{vtwo}.
+
+The proof of Theorem~\ref{t:A} is in \cite{vone} and is not repeated. Nothing below uses it, apart from the elementary Gaussian spectrum recalled in Section~\ref{s:gauss}.
 
 \paragraph{Where the exponent comes from.}
 Version 1 works in rooted chords, whose variance grows like $m$, and needs an operator error $o(m^{-1})$. Three changes lead to $m^4$. In transverse gauge every link variable has bounded variance. The exponential of the cubic term is controlled by an entropy inequality in place of a truncated series. Finally, the error is measured relative to the energy, so that a bound $C\alpha$ suffices, where version 1 needed $o(m^{-1})$. The condition $\beta\gg m^4$ is the one that makes the transverse gauge available on the relevant configurations. Their action $S$ is of order $m^3/\beta$, and Proposition~\ref{p:gauge} requires $mS$ to be small.
@@ -529,18 +531,24 @@ The notes \cite{kirtus,hennessy,yeung,hadi} are not cited in version 1. They cam
 The remainder $e^{-cV}$ in Theorem~\ref{t:B} does not vanish at fixed $m$. The bounds of \cite{yeung,openbox} can therefore be the smaller ones, but only when $\beta$ is exponentially large in $V$.
 
 \paragraph{What Lean covers.}
-Theorem~\ref{t:A}, the operator bound of \cite{vone} for $\beta\ge m^{10}$, and the corollary of \cite{vone} are verified in Lean~4 with Mathlib, using only the standard axioms. The code is public with version 1. None of it covers Theorem~\ref{t:B}, Corollary~\ref{c:B} or any statement in Sections~\ref{s:linear}--\ref{s:spec} of this version. The transverse chart, the entropy inequality and the relative comparison have no formal counterpart.
+Theorem~\ref{t:A}, the operator bound of \cite{vone} for $\beta\ge m^{10}$, the corollary of \cite{vone}, Theorem~\ref{t:B} and Corollary~\ref{c:B} are verified in Lean~4 with Mathlib, with no additional hypotheses and using only the standard axioms. The last two are \refcode{P4.second_order} and \refcode{P4.corollary_three}. The code is public in the repository of \cite{vone}.
+
+The verification concerns the statements. The formal proof of Theorem~\ref{t:B} and Corollary~\ref{c:B} follows another route in several places, so the argument written in Sections~\ref{s:linear}--\ref{s:spec} is not itself verified. In Lean the chart uses the imaginary part of the link quaternion in place of the logarithm. The transverse gauge is built by adding one layer of the cube at a time, without Lemma~\ref{l:cz}. An entropy inequality as in Proposition~\ref{p:entropy} is proved by elementary means, and the comparison relative to the energy is deduced from it by convexity, without hypercontractivity or energy rings. The band is obtained without resolvents.
+
+The Lean statements use real gauge-invariant representatives and eigenvalue equations that hold almost everywhere. By compact self-adjointness and complexification, the six orthonormal eigenfunctions spanning the indicated band give the spectral projection in Corollary~\ref{c:B}. The little-$o$ conclusion of Theorem~\ref{t:B} follows directly from the quantitative bound.
+
+The formalization supplies a different witness for the existential assertion on $f_m$. It uses transverse imaginary quaternion components, the cutoff $10000\,m^3$ on the squared curl and one normalized lowest mode. It is zero off that chart and when the condition that makes the chart unique fails. This condition holds eventually in the stated limit. The witness does not depend on $\eta_0$ or on the tolerance in the limit.
 
 \paragraph{Numerical checks.}
 For $m=2,3,4,6$ a script compared the exact Wilson density, with all Jacobians, with the Gaussian and cubic terms used here. The remainder divided by $g^2U$ was stable for $g=0.04,0.02,0.01$. The ratios in \eqref{e:lin} stayed bounded, and the standard deviation of $P$ divided by $\sqrt V$ was between $0.63$ and $0.74$. The inequality behind \eqref{e:sup} was tested on 60 random one-mode cases, with no violation beyond statistical error. These tests check formulas and normalizations on very small cubes. They say nothing about uniformity in $m$. The scripts are \refcode{checks/check_transverse.py} and \refcode{checks/check_transport.py} in the repository of \cite{vone}.
 
 \section*{Use of generative AI and author contribution}
-The author is an undergraduate student in physics and not a specialist in this field. The author managed the work of generative AI systems, Astra 6.3 and Claude Opus 5.6, directing them where possible. The proofs, the scripts and the text of this version were produced with AI. The argument for the window $m^4$ was produced by Astra 6.3. Claude Opus 5.6 checked it step by step, found no error, and wrote this text. A separate session of the same model re-read it once, found no error in the proof of Theorem~\ref{t:B}, corrected two passages and the comparison with earlier work, and made the literature check. Both readings come from one AI model and are not an independent expert verification. The author's checks were the same cross-checks as for version 1, comparing the output of the AI systems with one another. No expert has reviewed the manuscript, and it has not undergone peer review. The AI systems are not authors. The author takes responsibility for the content.
+The author is an undergraduate student in physics and not a specialist in this field. The author managed the work of generative AI systems, Astra 6.3 and Claude Opus 5.6, directing them where possible. The proofs, the scripts and the text of this version were produced with AI. The argument for the window $m^4$ was produced by Astra 6.3. Claude Opus 5.6 checked it step by step, found no error, and wrote this text. A separate session of the same model re-read it once, found no error in the proof of Theorem~\ref{t:B}, corrected two passages and the comparison with earlier work, and made the literature check. Both readings come from one AI model and are not an independent expert verification. For version 2.1.0, Claude Opus 5.6 wrote the Lean proof of Theorem~\ref{t:B} and Corollary~\ref{c:B}, compiled it from scratch and checked the axioms. Astra 6.3 then compared the formal statements with those of this paper and found that they agree, with the clarifications given above. It could not recompile the code, and it is also the system that produced the argument for the window $m^4$. The author's checks were the same cross-checks as for version 1, comparing the output of the AI systems with one another. No expert has reviewed the manuscript, and it has not undergone peer review. The AI systems are not authors. The author takes responsibility for the content.
 
 \section*{Conflicts of interest and funding}
 The author declares no conflicts of interest. This work received no external funding.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
 \bibitem{luscher} M. Lüscher,
 \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories},
 \emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292.
@@ -566,6 +574,8 @@ rStation research note, 4 December 2026.
 \href{https://github.com/nihilist-narwhal/yang-mills/blob/d968cf19d822f94b5f8b382d8cee5ca5777e5115/E23-cube.md}{E23. Which detectors survive when the spatial box grows?}, \refcode{E23-cube.md}, revision \refcode{d968cf1}, 17 December 2026. Consulted on 22 December 2026. The repository was no longer publicly accessible on 23 December 2026.
 \bibitem{vone} A. L. Ciampolillo,
 \href{https://doi.org/10.5281/zenodo.25634926}{The weak-coupling Wilson transfer on growing open $\su$ cubes: an improved sufficient window for the joint limit}, version 1.0.0, 25 December 2026, doi:10.5281/zenodo.25634926. Lean code: \url{https://github.com/Champoleello/wilson-open-cube-lean}.
+\bibitem{vtwo} A. L. Ciampolillo,
+\href{https://doi.org/10.5281/zenodo.25657727}{The weak-coupling Wilson transfer on growing open $\su$ cubes. Version 2: comparison in transverse gauge for $\beta\gg m^4$}, version 2.0.0, 26 December 2026, doi:10.5281/zenodo.25657727.
 \bibitem{lehec} J. Lehec, \href{https://doi.org/10.1214/11-AIHP464}{Representation formula for the entropy and functional inequalities}, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{49} (2013), 885--899.
 \bibitem{cw} R. R. Coifman and G. Weiss, \emph{Analyse harmonique non-commutative sur certains espaces homog\`enes}, Lecture Notes in Mathematics 242, Springer, 1971.
 \end{thebibliography}

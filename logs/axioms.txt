@@ -295,3 +295,88 @@ P4.formula_one_KG : ∃ C m₀,
 'P4.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P4.modes_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
 'P4.lowMode_isLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.entropy_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P4.corollary_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+P4.second_order : ∃ c C Cs,
+  0 < c ∧
+    0 < C ∧
+      0 < Cs ∧
+        ∃ m₀,
+          1 ≤ m₀ ∧
+            ∀ (m : ℕ),
+              m₀ ≤ m →
+                ∀ (β : ℝ),
+                  Cs * ↑m ^ 4 ≤ β →
+                    ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν],
+                      ∃ l₀ l₁,
+                        0 < l₁ ∧
+                          l₁ < l₀ ∧
+                            (∃ Ω,
+                                P4.Eig m ν (√β)⁻¹ l₀ Ω ∧
+                                  (∀ (U : P4.Edge m → ↑P4.SU2), 0 < Ω U) ∧
+                                    ∀ (φ : (P4.Edge m → ↑P4.SU2) → ℝ),
+                                      P4.Eig m ν (√β)⁻¹ l₀ φ →
+                                        ∃ c,
+                                          ∀ᵐ (U : P4.Edge m → ↑P4.SU2) ∂MeasureTheory.Measure.pi fun x => ν,
+                                            φ U = c * Ω U) ∧
+                              (∃ Ψ, P4.Eig m ν (√β)⁻¹ l₁ Ψ) ∧
+                                (∀ (l : ℝ) (φ : (P4.Edge m → ↑P4.SU2) → ℝ), P4.Eig m ν (√β)⁻¹ l φ → l = l₀ ∨ l ≤ l₁) ∧
+                                  |Real.log (l₀ / l₁) - 4 * Real.arsinh (√2 * Real.sin (Real.pi / (2 * (↑m + 1))))| ≤
+                                      C * (↑m ^ 3 / β + Real.exp (-(c * (↑m + 1) ^ 3))) ∧
+                                    c / ↑m ≤ Real.log (l₀ / l₁)
+P4.corollary_three : (∀ (m : ℕ) (β : ℝ),
+    Measurable (P4.fm m β) ∧
+      (∀ (h : P4.Vx m → ↑P4.SU2) (U : P4.Edge m → ↑P4.SU2), P4.fm m β (P4.act h U) = P4.fm m β U) ∧
+        ∀ (U : P4.Edge m → ↑P4.SU2), 0 ≤ P4.fm m β U ∧ P4.fm m β U ≤ 1) ∧
+  ∀ {η₀ η : ℝ},
+    0 < η₀ →
+      η₀ < Real.pi * (√3 - √2) / 2 →
+        0 < η →
+          ∃ M K,
+            ∀ (m : ℕ),
+              M ≤ ↑m →
+                ∀ (β : ℝ),
+                  K * ↑m ^ 4 ≤ β →
+                    ∀ (ν : MeasureTheory.Measure ↑P4.SU2) [ν.IsHaarMeasure] [MeasureTheory.IsProbabilityMeasure ν],
+                      ∃ l₀ Ω l Ψ,
+                        0 < l₀ ∧
+                          P4.Eig m ν (√β)⁻¹ l₀ Ω ∧
+                            (∀ (U : P4.Edge m → ↑P4.SU2), 0 < Ω U) ∧
+                              (∫ (U : P4.Edge m → ↑P4.SU2), Ω U ^ 2 ∂MeasureTheory.Measure.pi fun x => ν) = 1 ∧
+                                (∀ (t : ℝ) (φ : (P4.Edge m → ↑P4.SU2) → ℝ), P4.Eig m ν (√β)⁻¹ t φ → t ≤ l₀) ∧
+                                  (∀ (φ : (P4.Edge m → ↑P4.SU2) → ℝ),
+                                      P4.Eig m ν (√β)⁻¹ l₀ φ →
+                                        ∃ c,
+                                          ∀ᵐ (U : P4.Edge m → ↑P4.SU2) ∂MeasureTheory.Measure.pi fun x => ν,
+                                            φ U = c * Ω U) ∧
+                                    (∀ (j : Fin 6),
+                                        P4.Eig m ν (√β)⁻¹ (l j) (Ψ j) ∧
+                                          0 < l j ∧ |-↑m * Real.log (l j / l₀) - 2 * √2 * Real.pi| ≤ η₀) ∧
+                                      (∀ (j k : Fin 6),
+                                          (∫ (U : P4.Edge m → ↑P4.SU2),
+                                              Ψ j U * Ψ k U ∂MeasureTheory.Measure.pi fun x => ν) =
+                                            if j = k then 1 else 0) ∧
+                                        (∀ (t : ℝ) (φ : (P4.Edge m → ↑P4.SU2) → ℝ),
+                                            P4.Eig m ν (√β)⁻¹ t φ →
+                                              0 < t →
+                                                |-↑m * Real.log (t / l₀) - 2 * √2 * Real.pi| ≤ η₀ →
+                                                  ∀ᵐ (U : P4.Edge m → ↑P4.SU2) ∂MeasureTheory.Measure.pi fun x => ν,
+                                                    φ U =
+                                                      ∑ j,
+                                                        (∫ (V : P4.Edge m → ↑P4.SU2),
+                                                            Ψ j V * φ V ∂MeasureTheory.Measure.pi fun x => ν) *
+                                                          Ψ j U) ∧
+                                          |∑ j,
+                                                  (∫ (U : P4.Edge m → ↑P4.SU2),
+                                                      Ψ j U *
+                                                        ((P4.fm m β U -
+                                                            ∫ (V : P4.Edge m → ↑P4.SU2),
+                                                              Ω V *
+                                                                (P4.fm m β V *
+                                                                  Ω V) ∂MeasureTheory.Measure.pi fun x => ν) *
+                                                          Ω U) ∂MeasureTheory.Measure.pi fun x => ν) ^
+                                                    2 -
+                                                3 / 64| ≤
+                                            η

@@ -5,6 +5,9 @@ import P4Uniform.Kernel
 import P4Uniform.LowMode
 import P4Uniform.CorFive
 import P4Uniform.FormulaOneOp
+import P4Uniform.EntP4
+import P4Uniform.GThm
+import P4Uniform.CorW
 #print axioms P4.cube_comparison
 #print axioms P4.opN_Gm_lt_top
 #print axioms P4.comparison
@@ -120,3 +123,9 @@ import P4Uniform.FormulaOneOp
 #print axioms P4.rotate
 #print axioms P4.modes_of_low
 #print axioms P4.lowMode_isLow
+#print axioms P4.entropy_gauss
+#print axioms P4.gauge
+#print axioms P4.second_order
+#print axioms P4.corollary_three
+#check @P4.second_order
+#check @P4.corollary_three

@@ -58,6 +58,8 @@ Limits of this verification:
 
 [From Wilson purity to phasewise spectral gaps in Lean](https://github.com/Champoleello/wilson-gap-lean) ([doi:10.5281/zenodo.25632166](https://doi.org/10.5281/zenodo.25632166)): a conditional spectral gap for SU(2) Wilson lattice gauge theory from a test on finite periodic boxes, formalized in Lean 4. It is a separate result with a different setting.
 
+[Low spectrum and spectral gap of the three-dimensional SU(2) Wilson transfer matrix with 't Hooft twist at weak coupling](https://github.com/Champoleello/wilson-twisted-square-lean) ([doi:10.5281/zenodo.25716251](https://doi.org/10.5281/zenodo.25716251)): the low spectrum on a twisted periodic square in three dimensions, on paper for β ≥ n^(4/3+ε) and in Lean 4 for β ≥ C n⁵. Its Lean proof reuses 67 modules of this repository.
+
 ## Build
 
 Lean 4.32.0 and Mathlib at revision `81a5d257`, as pinned in `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.

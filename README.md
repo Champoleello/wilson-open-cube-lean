@@ -54,6 +54,10 @@ Limits of this verification:
 - The statements are asymptotic and give no information for a given cube.
 - Lean does not certify that the formal statements express the intended mathematics, nor the novelty of the result.
 
+## Related work by the same author
+
+[From Wilson purity to phasewise spectral gaps in Lean](https://github.com/Champoleello/wilson-gap-lean) ([doi:10.5281/zenodo.25632166](https://doi.org/10.5281/zenodo.25632166)): a conditional spectral gap for SU(2) Wilson lattice gauge theory from a test on finite periodic boxes, formalized in Lean 4. It is a separate result with a different setting.
+
 ## Build
 
 Lean 4.32.0 and Mathlib at revision `81a5d257`, as pinned in `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.

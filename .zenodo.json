@@ -20,7 +20,10 @@
     "transfer matrix",
     "weak coupling",
     "finite-volume spectral gap",
-    "open boundary"
+    "open boundary",
+    "lattice gauge theory",
+    "Yang–Mills",
+    "mathematical physics"
   ],
   "related_identifiers": [
     {
@@ -50,6 +53,10 @@
     {
       "relation": "references",
       "identifier": "https://github.com/nazeeh111/open-physics/blob/13412facdc5057031edad31412351a1bd99e96ea/problems/yang-mills-existence-mass-gap/paper/fourth-window.tex"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.5281/zenodo.25632166"
     }
   ]
 }
